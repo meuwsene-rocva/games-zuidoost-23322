@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 2 – Bewoners aanspreken & bemiddelen | MBO College Zuidoost</title>
   <style>
-
+/* Offline-safe system font stack (Figtree if locally installed, fallback Helvetica/Arial; zero external connections) */
 
 :root {
   --text: #36404D;
@@ -1211,6 +1211,155 @@ body.is-embed .header-inner { padding: 8px 14px; }
   * { transition: none !important; animation: none !important; }
 }
 
+/* Ronde 3: Source tags, status strip, timeline dienstverslag, handover fail simulation, shift log */
+.source-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.source-tag.src-eigen { background: #EBF7F0; border-color: #82C4A0; color: #165B3A; }
+.source-tag.src-verklaring { background: #ECF4FB; border-color: #93BDE0; color: #1B4970; }
+.source-tag.src-aanname { background: #FFF5E5; border-color: #E6AE5C; color: #7D4400; }
+.source-tag.src-spoor { background: #EEF2FF; border-color: #A5B4FC; color: #3730A3; }
+
+.chip-move-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.chip-mini-btn {
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+}
+.chip-mini-btn:hover { border-color: var(--info-text); background: var(--info-bg); }
+
+.status-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+@media (max-width: 640px) {
+  .status-strip { grid-template-columns: 1fr; }
+}
+.status-pill-mini {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  font-size: 0.79rem;
+}
+.status-pill-mini span { display: block; color: var(--text-muted); font-size: 0.71rem; text-transform: uppercase; font-weight: 700; }
+.status-pill-mini strong { font-size: 0.83rem; }
+.status-pill-mini.st-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+.status-pill-mini.st-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+.status-pill-mini.st-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+
+/* Oefening 4: Bedienbaar tijdlijn-dienstverslag & overdracht-foutsimulatie */
+.timeline-report {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  background: #FCFDFE;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  align-items: start;
+}
+.tl-time {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--info-text);
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: 5px;
+  padding: 3px 6px;
+  text-align: center;
+}
+.tl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.tl-missing-slot {
+  width: 100%;
+  text-align: left;
+  background: #FFF9EB;
+  border: 2px dashed #D97706;
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #7D4400;
+  cursor: pointer;
+}
+.tl-missing-slot:hover, .tl-missing-slot.active { background: #FEF3C7; border-color: #B45309; }
+.tl-filled-fact {
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.87rem;
+  color: var(--ok-text);
+}
+.handover-fail-box {
+  background: #FDF2F2;
+  border: 2px solid #C95B5B;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-top: 12px;
+  animation: popIn 0.2s ease;
+}
+.handover-fail-box h4 {
+  margin: 0 0 6px 0;
+  color: #6E1414;
+  font-size: 0.92rem;
+}
+.handover-fail-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  color: #6E1414;
+}
+.handover-fail-box li { margin-bottom: 4px; }
+
+/* Oefening 5: Live dienstlogboek uit fasen 1-3 in fase 4 */
+.shift-log-box {
+  background: #F1F5F9;
+  border: 1.5px solid #94A3B8;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.84rem;
+}
+.shift-log-box h4 { margin: 0 0 6px 0; font-size: 0.86rem; color: var(--slate-dark); }
+.shift-log-box ul { margin: 0; padding-left: 17px; }
+.shift-log-box li { margin-bottom: 4px; }
+
 /* Print / PDF styling */
 @media print {
   body { background: #FFFFFF !important; }
@@ -1444,8 +1593,8 @@ const SVGScenes = {
       </svg>`;
   },
 
-  // Oefening 1: Zonplein (0=Middag, 1=Avond, 2=Ochtend marktopbouw)
-  zonpleinMap(variantIdx, inspectedIds, activeId) {
+  // Oefening 1: Zonplein (0=Middag, 1=Avond, 2=Ochtend marktopbouw) — met zichtlijn melder, wisselende sporen & 2e getuige (h6)
+  zonpleinMap(variantIdx, inspectedIds, activeId, showSightline = false) {
     const isEvening = variantIdx === 1;
     const isMorning = variantIdx === 2;
     const sky = isEvening ? '#C7D2E2' : (isMorning ? '#DCEBF7' : '#E3ECF5');
@@ -1461,12 +1610,25 @@ const SVGScenes = {
       return `
         <g class="svg-hotspot" data-hs="${id}" tabindex="0" role="button" aria-label="${label}${done ? ' (bekeken)' : ''}">
           ${done && !isAct ? '' : `<circle class="pulse-ring" cx="${x}" cy="${y}" r="22" fill="none" stroke="${ring}" stroke-width="2.2" />`}
-          <circle class="hs-ring" cx="${x}" cy="${y}" r="16" fill="${fill}" stroke="#FFFFFF" stroke-width="2.5" />
-          <text x="${x}" y="${y + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">${done && !isAct ? '✓' : num}</text>
+          <circle class="hs-ring" cx="${x}" cy="${y}" r="15.5" fill="${fill}" stroke="#FFFFFF" stroke-width="2.5" />
+          <text x="${x}" y="${y + 5}" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">${done && !isAct ? '✓' : num}</text>
         </g>`;
     };
 
+    // Zichtlijn melder (toont zichtbare strook vs. blinde hoek achter plantenbak/luifel/kraam!)
+    const sightlineSvg = showSightline ? `
+      <g opacity="0.95">
+        <polygon points="174,102 252,114 252,190 46,196" fill="rgba(245,158,11,0.16)" stroke="#B45309" stroke-width="1.5" stroke-dasharray="5 4" />
+        <polygon points="246,120 352,116 544,218 220,256" fill="rgba(185,28,28,0.14)" stroke="#9B2226" stroke-width="1.5" stroke-dasharray="4 3" />
+        <rect x="242" y="206" width="150" height="22" rx="5" fill="#FFFFFF" stroke="#9B2226" stroke-width="1.4" />
+        <text x="317" y="221" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9B2226">Blinde hoek melder (plantenbak)</text>
+      </g>
+    ` : '';
+
     const variantObjects = isEvening ? `
+      <!-- Windrichting & losse takken (sporen Variant B) -->
+      <path d="M214 248 Q242 238 268 248 M218 260 Q246 250 272 260" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+      <path d="M138 286 L154 278 M146 292 L162 288" stroke="#6B4F3B" stroke-width="2.2" stroke-linecap="round" />
       <g transform="translate(116, 134)">
         <ellipse cx="0" cy="48" rx="40" ry="18" fill="rgba(15,23,42,0.18)" />
         <rect x="-4" y="0" width="8" height="50" rx="3" fill="#475569" />
@@ -1483,20 +1645,21 @@ const SVGScenes = {
         <text x="44" y="47" text-anchor="middle" font-size="10" fill="#36404D" font-weight="700">Omgevallen fiets</text>
       </g>
     ` : (isMorning ? `
-      <!-- Variant C: Marktafvalcontainer met vergunningssticker + weggewaaide kartondozen -->
+      <!-- Variant C: Marktafvalcontainer met vergunningssticker + windpijlen & kartonspoor -->
+      <path d="M126 218 Q166 208 206 226 M132 272 Q170 264 212 276" fill="none" stroke="#1B4970" stroke-width="2" stroke-dasharray="5 3" opacity="0.65" />
       <g transform="translate(48, 222)">
         <rect x="8" y="2" width="76" height="38" rx="5" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2" />
         <rect x="18" y="10" width="56" height="14" rx="2" fill="#DBEAFE" />
         <text x="46" y="20" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1E3A8A">MARKTAFVAL</text>
-        <!-- Weggewaaide dozen -->
         <rect x="96" y="12" width="18" height="14" rx="2" fill="#D4A373" stroke="#9C6644" transform="rotate(14 105 19)" />
         <rect x="114" y="28" width="16" height="12" rx="2" fill="#C69363" stroke="#9C6644" transform="rotate(-10 122 34)" />
         <text x="58" y="56" text-anchor="middle" font-size="10" fill="#36404D" font-weight="700">Marktcontainer &amp; karton</text>
       </g>
     ` : `
+      <!-- Variant A: Dubbele bestelbus-bandensporen + afgebroken wielstuk + kliko -->
       <g transform="translate(52, 222)">
-        <path d="M-18 36 Q32 28 84 40" fill="none" stroke="#4B5563" stroke-width="5" stroke-dasharray="6 3" opacity="0.55" />
-        <path d="M-14 44 Q36 36 88 48" fill="none" stroke="#4B5563" stroke-width="4" stroke-dasharray="6 3" opacity="0.4" />
+        <path d="M-24 36 Q32 26 112 42" fill="none" stroke="#374151" stroke-width="5.5" stroke-dasharray="7 3" opacity="0.65" />
+        <path d="M-20 46 Q36 36 116 52" fill="none" stroke="#374151" stroke-width="4.5" stroke-dasharray="7 3" opacity="0.5" />
         <ellipse cx="44" cy="26" rx="38" ry="12" fill="rgba(15,23,42,0.15)" />
         <rect x="20" y="2" width="52" height="30" rx="5" fill="#2E7D4F" stroke="#1B5233" stroke-width="2" />
         <line x1="28" y1="8" x2="64" y2="8" stroke="#409B66" stroke-width="2" />
@@ -1505,7 +1668,7 @@ const SVGScenes = {
         <circle cx="76" cy="24" r="2.5" fill="#9CA3AF" />
         <line x1="69" y1="17" x2="83" y2="31" stroke="#F87171" stroke-width="2" />
         <rect x="-2" y="10" width="14" height="12" rx="2" fill="#D4A373" stroke="#9C6644" transform="rotate(-14 5 16)" />
-        <text x="44" y="60" text-anchor="middle" font-size="10" fill="#36404D" font-weight="700">Kliko &amp; laadstrook</text>
+        <text x="44" y="64" text-anchor="middle" font-size="10" fill="#36404D" font-weight="700">Kliko &amp; bandenspoor</text>
       </g>
     `);
 
@@ -1538,8 +1701,10 @@ const SVGScenes = {
       </g>
     `;
 
+    const witnessLabel = isEvening ? 'Getuige Verhoeven' : (isMorning ? 'Bloemenkoopman' : 'Getuige Özdemir');
+
     return `
-      <svg viewBox="0 0 600 360" role="img" aria-label="Gedetailleerde plattegrond Zonplein met vijf aanklikbare observatiepunten">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Gedetailleerde plattegrond Zonplein met zes aanklikbare observatiepunten en zichtlijn">
         <defs>
           <pattern id="klinkersV2" width="20" height="12" patternUnits="userSpaceOnUse">
             <rect width="20" height="12" fill="${paving}" />
@@ -1565,6 +1730,9 @@ const SVGScenes = {
         <rect x="344" y="24" width="66" height="30" rx="3" fill="#CFE3D8" stroke="#5A8B73" />
         <rect x="420" y="24" width="66" height="30" rx="3" fill="#CFE3D8" stroke="#5A8B73" />
         <text x="534" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#36404D">Buurthuis</text>
+
+        ${sightlineSvg}
+
         <ellipse cx="294" cy="176" rx="52" ry="12" fill="rgba(15,23,42,0.12)" />
         <rect x="242" y="114" width="104" height="64" rx="14" fill="#9BC4A6" stroke="#4D805E" stroke-width="2" />
         <circle cx="272" cy="142" r="22" fill="#5D926E" />
@@ -1577,27 +1745,40 @@ const SVGScenes = {
           <circle cx="0" cy="0" r="9.5" fill="#F3D3BC" stroke="#5C3D24" stroke-width="1.5" />
           <text x="0" y="28" text-anchor="middle" font-size="10" fill="#36404D" font-weight="700">${isEvening ? 'Melder bij portiek' : (isMorning ? 'Melder (bewoner)' : 'Winkelier Koster')}</text>
         </g>
-        <g transform="translate(310, 286)">
+        <g transform="translate(274, 294)">
           <g transform="translate(-16, 0)"><ellipse cx="0" cy="6" rx="11" ry="6" fill="#64748B" /><circle cx="0" cy="0" r="7.5" fill="#E8C2A6" /></g>
           <g transform="translate(16, 4)"><ellipse cx="0" cy="6" rx="11" ry="6" fill="#475569" /><circle cx="0" cy="0" r="7.5" fill="#F3D3BC" /></g>
-          <text x="0" y="28" text-anchor="middle" font-size="10" fill="#36404D" font-weight="700">Passanten &amp; doorgang</text>
+          <text x="0" y="27" text-anchor="middle" font-size="9.5" fill="#36404D" font-weight="700">Passanten &amp; doorgang</text>
         </g>
-        <g transform="translate(534, 304)">
+        <!-- Tweede getuige (h6) met deels strijdige verklaring -->
+        <g transform="translate(432, 296)">
+          <ellipse cx="0" cy="8" rx="14" ry="7" fill="#3B6E5C" />
+          <circle cx="0" cy="0" r="9.5" fill="#E8C2A6" stroke="#1E3A5F" stroke-width="1.5" />
+          <text x="0" y="27" text-anchor="middle" font-size="9.5" fill="#1B4970" font-weight="800">${witnessLabel}</text>
+        </g>
+        <g transform="translate(544, 304)">
           <circle cx="0" cy="0" r="16" fill="#1B4970" stroke="#FACC15" stroke-width="3" />
           <text x="0" y="4" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">JIJ</text>
         </g>
         ${variantObjects}
-        ${hotspot('h1', isMorning ? 158 : 142, isMorning ? 236 : 232, '1', isEvening ? 'Omgevallen fiets inspecteren' : (isMorning ? 'Marktcontainer en karton inspecteren' : 'Omgevallen kliko en bandensporen inspecteren'))}
+        ${hotspot('h1', isMorning ? 158 : 142, isMorning ? 236 : 232, '1', isEvening ? 'Omgevallen fiets en sporen inspecteren' : (isMorning ? 'Marktcontainer en karton inspecteren' : 'Omgevallen kliko en bandensporen inspecteren'))}
         ${hotspot('h2', 418, 124, '2', isMorning ? 'Kraamhouder en bezorger bekijken' : 'Bankje en blikjes inspecteren')}
-        ${hotspot('h3', isEvening ? 116 : 532, isEvening ? 142 : 196, '3', isEvening ? 'Defecte lantaarnpaal inspecteren' : (isMorning ? 'Marktvergunning en wind checken' : 'Bluetooth-speaker en geluid inspecteren'))}
+        ${hotspot('h3', isEvening ? 116 : 532, isEvening ? 142 : 196, '3', isEvening ? 'Defecte lantaarnpaal inspecteren' : (isMorning ? 'Wind en losstrook bekijken' : 'Bluetooth-speaker en geluid inspecteren'))}
         ${hotspot('h4', 216, 102, '4', isEvening ? 'Melder bij portiek spreken' : (isMorning ? 'Melder bij woning spreken' : 'Winkelier Koster spreken'))}
-        ${hotspot('h5', 310, 260, '5', 'Doorgang en passanten inspecteren')}
+        ${hotspot('h5', 274, 264, '5', 'Doorgang en passanten inspecteren')}
+        ${hotspot('h6', 474, 286, '6', `${witnessLabel} spreken (tweede verklaring)`)}
       </svg>`;
   },
 
   zonpleinZoomDetail(variantIdx, hsId) {
     const isEv = variantIdx === 1;
     const isMo = variantIdx === 2;
+    if (hsId === 'h6') {
+      const line1 = isEv ? '“Lamp flikkerde' : (isMo ? '“Container hoort' : '“Witte bus reed');
+      const line2 = isEv ? 'om 17:00 uur al!”' : (isMo ? 'bij vak 4 — wind!”' : 'net achteruit!”');
+      const cap = isEv ? '2e getuige: Dhr. Verhoeven' : (isMo ? '2e getuige: Bloemenkoopman' : '2e getuige: Mevr. Özdemir');
+      return `<svg viewBox="0 0 140 100"><rect width="140" height="100" fill="#ECF4FB"/><circle cx="34" cy="44" r="15" fill="#E8C2A6" stroke="#1B4970" stroke-width="2"/><path d="M18 82 Q18 62 34 62 Q50 62 50 82 Z" fill="#3B6E5C"/><rect x="56" y="16" width="76" height="40" rx="7" fill="#FFFFFF" stroke="#1B4970" stroke-width="1.5"/><text x="94" y="34" text-anchor="middle" font-size="8" font-weight="700" fill="#1B4970">${line1}</text><text x="94" y="46" text-anchor="middle" font-size="8" font-weight="700" fill="#1B4970">${line2}</text><text x="70" y="93" text-anchor="middle" font-size="8.5" font-weight="700" fill="#36404D">${cap}</text></svg>`;
+    }
     if (isMo) {
       if (hsId === 'h1') return `<svg viewBox="0 0 140 100"><rect width="140" height="100" fill="#E5EDF7"/><rect x="14" y="16" width="84" height="44" rx="5" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2"/><rect x="22" y="26" width="68" height="18" rx="2" fill="#DBEAFE"/><text x="56" y="38" text-anchor="middle" font-size="8" font-weight="800" fill="#1E3A8A">STICKER OK</text><rect x="104" y="40" width="22" height="18" rx="2" fill="#D4A373" stroke="#9C6644"/><text x="70" y="90" text-anchor="middle" font-size="8.5" font-weight="700" fill="#36404D">Legale container + los karton</text></svg>`;
       if (hsId === 'h2') return `<svg viewBox="0 0 140 100"><rect width="140" height="100" fill="#FFF7ED"/><rect x="18" y="18" width="104" height="24" rx="4" fill="#C2592B"/><text x="70" y="34" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">MARKTOPBOUW</text><text x="70" y="64" text-anchor="middle" font-size="8.5" fill="#36404D">Bezorger pakt weggewaaide</text><text x="70" y="78" text-anchor="middle" font-size="8.5" font-weight="700" fill="#165B3A">dozen al bij elkaar</text></svg>`;
@@ -1623,21 +1804,40 @@ const SVGScenes = {
     return `<svg viewBox="0 0 140 100"><rect width="140" height="100" fill="#EBF7F0" /><rect x="14" y="24" width="112" height="44" rx="6" fill="#DCE4EE" stroke="#94A3B8" /><path d="M26 46 H112" stroke="#165B3A" stroke-width="3" stroke-dasharray="6 4" /><polygon points="112,41 122,46 112,51" fill="#165B3A" /><text x="70" y="92" text-anchor="middle" font-size="9" font-weight="700" fill="#165B3A">Trottoir vrij begaanbaar</text></svg>`;
   },
 
-  // Oefening 2: Plein-zichtkegel + dynamische spraakballon bij gespreksreparatie (3 varianten!)
-  aansprekenScene(variantIdx, selectedPos, moodA, moodB, stage, quietSpeaker, bubble) {
+  // Oefening 2: Plein-zichtkegel + live doorgang + dynamische omstanders + zichtbare positiewissel & spraakballon (3 varianten!)
+  aansprekenScene(variantIdx, selectedPos, moodA, moodB, stage, quietSpeaker, bubble, extra = {}) {
     const labelA = variantIdx === 1 ? 'Dhr. El Amrani' : (variantIdx === 2 ? 'Mevr. Hendriks' : 'Mevr. Bakker');
     const labelB = variantIdx === 1 ? 'Spelende jeugd' : (variantIdx === 2 ? 'Hondenbezitter' : 'Jongeren bij bankje');
 
+    const distM = typeof extra.distM === 'number' ? extra.distM : 2.2;
+    const distOffsetY = Math.round((distM - 2.2) * 26); // kleiner = dichter bij partijen, groter = verder weg
     const positions = [
       { id: 'pos1', x: 266, y: 156, tag: 'A', label: 'Positie A: bij de steeg tussen beiden' },
       { id: 'pos2', x: 162, y: 196, tag: 'B', label: 'Positie B: vlak bij entree naast melder' },
-      { id: 'pos3', x: 268, y: 248, tag: 'C', label: 'Positie C: op het open plein ervoor' },
-      { id: 'pos4', x: 494, y: 292, tag: 'D', label: 'Positie D: aan de overzijde bij passanten' }
+      { id: 'pos3', x: 268, y: Math.max(214, Math.min(276, 246 + distOffsetY)), tag: 'C', label: 'Positie C: op het open plein ervoor' },
+      { id: 'pos4', x: 494, y: 274, tag: 'D', label: 'Positie D: aan de overzijde bij passanten' }
     ];
 
     const facePath = (mood) => mood >= 65 ? 'M -5 4 Q 0 9 5 4' : (mood <= 35 ? 'M -5 7 Q 0 2 5 7' : 'M -5 5 L 5 5');
     const coatA = variantIdx === 1 ? '#3B6E5C' : (variantIdx === 2 ? '#5B4B7A' : '#7E5742');
     const activePos = positions.find(p => p.id === selectedPos) || (stage !== 'position' ? positions[2] : null);
+    const prevPos = extra.prevPos ? positions.find(p => p.id === extra.prevPos) : null;
+
+    // Doorgang & omstanders reageren zichtbaar op positie, afstand én aanspreektoon!
+    const lowMood = Math.min(moodA, moodB) <= 38;
+    const highMood = Math.min(moodA, moodB) >= 65;
+    const isBlockedPos = activePos && activePos.id === 'pos1';
+    const isTooClose = distM < 1.7;
+    const passageNarrow = isBlockedPos || isTooClose || lowMood || (activePos && activePos.id === 'pos4');
+    const passageColor = isBlockedPos ? '#9B2226' : (passageNarrow ? '#B45309' : '#165B3A');
+    const passageBg = isBlockedPos ? 'rgba(185,28,28,0.12)' : (passageNarrow ? 'rgba(180,83,9,0.12)' : 'rgba(22,91,58,0.11)');
+    const passageText = isBlockedPos ? '⚠ Doorgang & zicht geblokkeerd' : (passageNarrow ? '⚠ Doorgang versmald (omstanders blijven staan)' : '✓ Vrije doorgang over het plein');
+
+    // Omstanders schuiven zichtbaar dichterbij bij onhandige positie, kleine afstand of harde toon
+    const byX = isBlockedPos ? 168 : (lowMood || isTooClose ? 132 : (highMood ? 56 : 82));
+    const byY = isBlockedPos ? 264 : (lowMood || isTooClose ? 270 : 284);
+    const byRing = isBlockedPos ? '#9B2226' : (lowMood || isTooClose ? '#B45309' : (highMood ? '#165B3A' : '#64748B'));
+    const byLabel = isBlockedPos ? 'Omstanders (dichtbij!)' : (lowMood || isTooClose ? 'Omstanders kijken gespannen' : (highMood ? 'Omstanders rustig door' : 'Passanten op afstand'));
 
     let coneSvg = '';
     if (activePos) {
@@ -1647,7 +1847,9 @@ const SVGScenes = {
           <text x="266" y="102" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991B1B">Blinde hoek!</text>
         `;
       } else if (activePos.id === 'pos3') {
-        coneSvg = `<polygon points="268,248 92,132 268,78 446,132" fill="rgba(22,91,58,0.13)" stroke="#165B3A" stroke-width="1.5" stroke-dasharray="5 4" />`;
+        const coneCol = isTooClose ? 'rgba(180,83,9,0.14)' : 'rgba(22,91,58,0.13)';
+        const coneStroke = isTooClose ? '#B45309' : '#165B3A';
+        coneSvg = `<polygon points="${activePos.x},${activePos.y} 92,132 268,78 446,132" fill="${coneCol}" stroke="${coneStroke}" stroke-width="1.5" stroke-dasharray="5 4" />`;
       } else {
         coneSvg = `
           <line x1="${activePos.x}" y1="${activePos.y}" x2="104" y2="152" stroke="#8A5200" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.7" />
@@ -1655,6 +1857,13 @@ const SVGScenes = {
         `;
       }
     }
+
+    // Zichtbare positiewissel-lijn wanneer de student van positie wisselt
+    const shiftTrail = (prevPos && activePos && prevPos.id !== activePos.id) ? `
+      <g opacity="0.85">
+        <line x1="${prevPos.x}" y1="${prevPos.y}" x2="${activePos.x}" y2="${activePos.y}" stroke="#1B4970" stroke-width="2.4" stroke-dasharray="4 4" />
+        <circle cx="${prevPos.x}" cy="${prevPos.y}" r="5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.5" />
+      </g>` : '';
 
     let bubbleSvg = '';
     if (bubble) {
@@ -1667,14 +1876,14 @@ const SVGScenes = {
     }
 
     return `
-      <svg viewBox="0 0 560 340" role="img" aria-label="Pleinopstelling met beide partijen, zichtkegel en kiesbare benaderposities">
+      <svg viewBox="0 0 560 356" role="img" aria-label="Pleinopstelling met beide partijen, zichtkegel, doorgang en omstanders">
         <defs>
           <pattern id="klinkers2v2" width="18" height="10" patternUnits="userSpaceOnUse">
             <rect width="18" height="10" fill="#E6EAEF" />
             <path d="M0 5 H18 M9 0 V5 M0 5 V10" stroke="#D5DCE5" stroke-width="0.6" fill="none" />
           </pattern>
         </defs>
-        <rect width="560" height="340" fill="url(#klinkers2v2)" />
+        <rect width="560" height="356" fill="url(#klinkers2v2)" />
         <rect x="14" y="10" width="214" height="66" rx="6" fill="#FFFFFF" stroke="#8E9BAE" stroke-width="1.5" />
         <rect x="26" y="20" width="54" height="24" rx="2" fill="${variantIdx === 2 ? '#CBE5D4' : '#C9DFEE'}" stroke="#7E9EB8" />
         <rect x="90" y="20" width="32" height="46" rx="2" fill="#DCE8F2" stroke="#7E9EB8" />
@@ -1686,7 +1895,13 @@ const SVGScenes = {
         <rect x="320" y="22" width="70" height="24" rx="2" fill="#CFE3D8" stroke="#5A8B73" />
         <text x="466" y="47" text-anchor="middle" font-size="10.5" font-weight="800" fill="#36404D">${variantIdx === 2 ? 'Grasrand &amp; pad' : 'Buurthuis'}</text>
 
+        <!-- Zichtbare doorgangsstrook onderaan plein -->
+        <rect x="14" y="314" width="532" height="32" rx="6" fill="${passageBg}" stroke="${passageColor}" stroke-width="1.4" stroke-dasharray="${passageNarrow ? '5 3' : 'none'}" />
+        <path d="M32 330 H122" stroke="${passageColor}" stroke-width="2.2" stroke-dasharray="6 4" />
+        <text x="298" y="334" text-anchor="middle" font-size="10.5" font-weight="800" fill="${passageColor}">${passageText}</text>
+
         ${coneSvg}
+        ${shiftTrail}
 
         <g transform="translate(100, 146)">
           <ellipse cx="0" cy="40" rx="26" ry="7" fill="rgba(15,23,42,0.12)" />
@@ -1706,7 +1921,6 @@ const SVGScenes = {
             <circle cx="-4.5" cy="-12" r="1.8" fill="#1E293B" />
             <circle cx="4.5" cy="-12" r="1.8" fill="#1E293B" />
             <path d="${facePath(moodB)}" transform="translate(0,-10)" fill="none" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Hondje (aangelijnd als opgelost) -->
             <ellipse cx="38" cy="30" rx="14" ry="8" fill="#A16207" />
             <circle cx="50" cy="24" r="6" fill="#A16207" />
             ${quietSpeaker ? `<line x1="18" y1="22" x2="46" y2="24" stroke="#165B3A" stroke-width="2" />` : ''}
@@ -1723,9 +1937,11 @@ const SVGScenes = {
           </g>
         `}
 
-        <g transform="translate(72, 294)">
-          <circle cx="0" cy="0" r="8" fill="#94A3B8" /><circle cx="20" cy="3" r="8" fill="#64748B" />
-          <text x="10" y="23" text-anchor="middle" font-size="9.5" fill="#5A6577" font-weight="600">Passanten</text>
+        <!-- Dynamische omstanders die reageren op positie, afstand en toon -->
+        <g class="svg-move" transform="translate(${byX}, ${byY})">
+          <circle cx="0" cy="0" r="9" fill="#E2E8F0" stroke="${byRing}" stroke-width="2" />
+          <circle cx="22" cy="3" r="9" fill="#CBD5E1" stroke="${byRing}" stroke-width="2" />
+          <text x="11" y="23" text-anchor="middle" font-size="9" fill="${byRing}" font-weight="700">${byLabel}</text>
         </g>
 
         ${stage === 'position' ? positions.map(p => {
@@ -1737,39 +1953,46 @@ const SVGScenes = {
               <text x="${p.x}" y="${p.y + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">${p.tag}</text>
             </g>`;
         }).join('') : `
-          <g class="svg-move" transform="translate(268, 248)">
+          <g class="svg-move" transform="translate(${activePos ? activePos.x : 268}, ${activePos ? activePos.y : 246})">
             <ellipse cx="0" cy="24" rx="20" ry="6" fill="rgba(15,23,42,0.16)" />
             <circle cx="0" cy="0" r="19" fill="#1B4970" stroke="#FACC15" stroke-width="3" />
             <text x="0" y="4" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">JIJ</text>
-            <text x="0" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#165B3A">Open positie</text>
+            <text x="0" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isTooClose ? '#B45309' : '#165B3A'}">${distM.toFixed(1).replace('.', ',')} m</text>
           </g>
         `}
         ${bubbleSvg}
       </svg>`;
   },
 
-  // Oefening 3: Straatscène (veilige zone pas zichtbaar bij showSafeZone=true — geen verklapper vooraf! + spraakballon bij herstel)
+  // Oefening 3: Straatscène — dynamische lichaamshouding & vooruitstappen burger bij spanning + live afstand
   deescalatieScene(variantIdx, distanceM, tension, blocked, portoTx, showSafeZone, bubbleText) {
     const clamped = Math.max(0.8, Math.min(4.0, distanceM));
-    const officerX = Math.round(156 + clamped * 80);
+    // Burger beweegt naar voren bij hoge spanning en ontspant achteruit bij rust!
+    const personStepPx = tension >= 78 ? 24 : (tension >= 60 ? 12 : (tension <= 40 ? -8 : 0));
+    const personX = 156 + personStepPx;
+    const officerX = Math.max(personX + 56, Math.min(476, Math.round(156 + clamped * 80)));
+    const actualDistM = Math.max(0.7, Math.round(((officerX - personX) / 80) * 10) / 10);
     const personLabel = variantIdx === 1 ? 'Besteller Van Dijk' : (variantIdx === 2 ? 'Bezoeker Krol' : 'Bewoner De Vries');
 
     const safeStart = Math.round(156 + 1.8 * 80);
     const safeEnd = Math.round(156 + 2.6 * 80);
-    const inSafeZone = clamped >= 1.7 && clamped <= 3.1;
+    const inSafeZone = actualDistM >= 1.7 && actualDistM <= 3.1;
 
-    const tColor = tension >= 70 ? '#9B2226' : (tension >= 45 ? '#B45309' : '#165B3A');
-    const mouth = tension >= 70 ? 'M -6 8 Q 0 1 6 8' : (tension >= 45 ? 'M -5 6 L 5 6' : 'M -5 4 Q 0 9 5 4');
-    const browY = tension >= 70 ? -8 : -10;
-    const armY = tension >= 70 ? -8 : (tension >= 45 ? 18 : 42);
-    const bystanderX = tension >= 70 ? 452 : 494;
+    const tColor = tension >= 75 ? '#9B2226' : (tension >= 52 ? '#B45309' : '#165B3A');
+    const mouth = tension >= 75 ? 'M -7 9 Q 0 0 7 9' : (tension >= 52 ? 'M -5 6 L 5 6' : 'M -5 4 Q 0 9 5 4');
+    const browY = tension >= 75 ? -9 : -10;
+    const leanDeg = tension >= 78 ? 7 : (tension >= 60 ? 3 : 0);
+    const rightArmEnd = tension >= 78 ? [40, -14] : (tension >= 58 ? [38, 6] : [26, 46]);
+    const leftArmEnd = tension >= 78 ? [-34, -4] : (tension >= 58 ? [-26, 36] : [-24, 52]);
+    const postureTag = tension >= 78 ? 'Houding: leunt vooruit, gebaart fel' : (tension >= 58 ? 'Houding: gespannen, wijst' : (tension <= 40 ? 'Houding: ontspannen, luistert' : 'Houding: afwachtend, rustiger'));
+    const bystanderX = tension >= 75 ? 448 : (tension >= 58 ? 468 : 496);
 
-    const personLabelX = clamped < 1.5 ? 132 : 156;
-    const officerLabelX = clamped < 1.5 ? officerX + 22 : officerX;
-    const midX = Math.round((156 + officerX) / 2);
+    const personLabelX = actualDistM < 1.5 ? personX - 22 : personX;
+    const officerLabelX = actualDistM < 1.5 ? officerX + 22 : officerX;
+    const midX = Math.round((personX + officerX) / 2);
 
     return `
-      <svg viewBox="0 0 560 308" role="img" aria-label="Straatscène met ${personLabel}, handhaver op ${clamped.toFixed(1)} meter en omstanders">
+      <svg viewBox="0 0 560 316" role="img" aria-label="Straatscène met ${personLabel} (${postureTag}), handhaver op ${actualDistM.toFixed(1)} meter en omstanders">
         <defs>
           <linearGradient id="stSky2" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#DCE8F4" />
@@ -1782,7 +2005,7 @@ const SVGScenes = {
           </linearGradient>
         </defs>
         <rect width="560" height="184" fill="url(#stSky2)" />
-        <rect y="184" width="560" height="124" fill="#DCE2EA" />
+        <rect y="184" width="560" height="132" fill="#DCE2EA" />
         <line x1="0" y1="184" x2="560" y2="184" stroke="#9AA7B8" stroke-width="2" />
         <rect x="16" y="28" width="184" height="156" fill="#F8FAFC" stroke="#B4BFCF" stroke-width="1.5" />
         <rect x="34" y="48" width="48" height="48" rx="2" fill="#C9DFEE" stroke="#7E9EB8" />
@@ -1820,20 +2043,25 @@ const SVGScenes = {
           </g>
         `)}
 
-        <g transform="translate(156, 122)">
+        <!-- Burger met zichtbare spanningshouding en vooruit-/achteruitstappen -->
+        <g class="svg-move" transform="translate(${personX}, 122)">
           <ellipse cx="0" cy="84" rx="22" ry="6" fill="rgba(15,23,42,0.14)" />
-          <path d="M-19 26 Q-19 16 0 16 Q19 16 19 26 L21 82 L-21 82 Z" fill="${variantIdx === 2 ? '#5B4B7A' : '#7C5A43'}" />
-          <line x1="15" y1="30" x2="38" y2="${armY}" stroke="${variantIdx === 2 ? '#5B4B7A' : '#7C5A43'}" stroke-width="7.5" stroke-linecap="round" />
-          <circle cx="0" cy="-2" r="19" fill="#FDE4D0" stroke="${tColor}" stroke-width="3" />
-          <path d="M-19 -6 Q-14 -24 2 -23 Q18 -22 19 -6 Q8 -14 -6 -14 Z" fill="#4A3222" />
-          <line x1="-9" y1="${browY}" x2="-3" y2="${tension >= 70 ? -6 : -10}" stroke="#36404D" stroke-width="1.8" />
-          <line x1="9" y1="${browY}" x2="3" y2="${tension >= 70 ? -6 : -10}" stroke="#36404D" stroke-width="1.8" />
-          <circle cx="-5.5" cy="-3" r="2" fill="#1E293B" />
-          <circle cx="5.5" cy="-3" r="2" fill="#1E293B" />
-          <path d="${mouth}" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
+          <g transform="rotate(${leanDeg}, 0, 72)">
+            <path d="M-19 26 Q-19 16 0 16 Q19 16 19 26 L21 82 L-21 82 Z" fill="${variantIdx === 2 ? '#5B4B7A' : '#7C5A43'}" />
+            <line x1="-15" y1="30" x2="${leftArmEnd[0]}" y2="${leftArmEnd[1]}" stroke="${variantIdx === 2 ? '#5B4B7A' : '#7C5A43'}" stroke-width="7" stroke-linecap="round" />
+            <line x1="15" y1="30" x2="${rightArmEnd[0]}" y2="${rightArmEnd[1]}" stroke="${variantIdx === 2 ? '#5B4B7A' : '#7C5A43'}" stroke-width="7.5" stroke-linecap="round" />
+            <circle cx="0" cy="-2" r="19" fill="#FDE4D0" stroke="${tColor}" stroke-width="3" />
+            <path d="M-19 -6 Q-14 -24 2 -23 Q18 -22 19 -6 Q8 -14 -6 -14 Z" fill="#4A3222" />
+            <line x1="-9" y1="${browY}" x2="-3" y2="${tension >= 70 ? -5 : -10}" stroke="#36404D" stroke-width="1.8" />
+            <line x1="9" y1="${browY}" x2="3" y2="${tension >= 70 ? -5 : -10}" stroke="#36404D" stroke-width="1.8" />
+            <circle cx="-5.5" cy="-3" r="2" fill="#1E293B" />
+            <circle cx="5.5" cy="-3" r="2" fill="#1E293B" />
+            <path d="${mouth}" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
+          </g>
         </g>
         <text data-svg-label="person" x="${personLabelX}" y="226" text-anchor="middle" font-size="11" font-weight="800" fill="#36404D">${personLabel}</text>
 
+        <!-- Handhaver (jij) met open/kalme houding -->
         <g class="svg-move" transform="translate(${officerX}, 122)">
           <ellipse cx="0" cy="84" rx="22" ry="6" fill="rgba(15,23,42,0.16)" />
           <path d="M-19 26 Q-19 16 0 16 Q19 16 19 26 L21 82 L-21 82 Z" fill="#1B3A5C" />
@@ -1841,7 +2069,7 @@ const SVGScenes = {
           <rect x="-20" y="53" width="40" height="5" fill="#FACC15" />
           <rect x="6" y="21" width="9" height="14" rx="2" fill="#0F172A" />
           <circle cx="10.5" cy="24.5" r="2.2" fill="${portoTx ? '#F59E0B' : '#22C55E'}" class="${portoTx ? 'pulse-ring' : ''}" />
-          <line x1="-17" y1="34" x2="-31" y2="50" stroke="#1B3A5C" stroke-width="6.5" stroke-linecap="round" />
+          <line x1="-17" y1="34" x2="${blocked ? -34 : -30}" y2="${blocked ? 24 : 46}" stroke="#1B3A5C" stroke-width="6.5" stroke-linecap="round" />
           <circle cx="0" cy="-2" r="19" fill="#F3D3BC" stroke="#1B4970" stroke-width="2.5" />
           <path d="M-19 -6 Q-14 -24 2 -23 Q18 -22 19 -6 Q8 -13 -6 -13 Z" fill="#334155" />
           <circle cx="-5" cy="-3" r="1.9" fill="#1E293B" />
@@ -1850,23 +2078,25 @@ const SVGScenes = {
         </g>
         <text data-svg-label="officer" x="${officerLabelX}" y="226" text-anchor="middle" font-size="11" font-weight="800" fill="#1B4970">Handhaver (jij)</text>
 
-        <line x1="156" y1="266" x2="${officerX}" y2="266" stroke="${blocked ? '#9B2226' : '#1B4970'}" stroke-width="2.5" stroke-dasharray="5 3" />
-        <line x1="156" y1="258" x2="156" y2="274" stroke="${blocked ? '#9B2226' : '#1B4970'}" stroke-width="2" />
-        <line x1="${officerX}" y1="258" x2="${officerX}" y2="274" stroke="${blocked ? '#9B2226' : '#1B4970'}" stroke-width="2" />
-        <rect x="${midX - 38}" y="254" width="76" height="24" rx="12" fill="#FFFFFF" stroke="${blocked ? '#9B2226' : '#1B4970'}" stroke-width="1.8" />
-        <text data-svg-label="dist" x="${midX}" y="270" text-anchor="middle" font-size="11.5" font-weight="800" fill="${blocked ? '#9B2226' : '#1B4970'}">${clamped.toFixed(1).replace('.', ',')} m</text>
+        <!-- Live gemeten afstand tussen burger en handhaver -->
+        <line x1="${personX}" y1="264" x2="${officerX}" y2="264" stroke="${blocked || actualDistM < 1.7 ? '#9B2226' : '#1B4970'}" stroke-width="2.5" stroke-dasharray="5 3" />
+        <line x1="${personX}" y1="256" x2="${personX}" y2="272" stroke="${blocked || actualDistM < 1.7 ? '#9B2226' : '#1B4970'}" stroke-width="2" />
+        <line x1="${officerX}" y1="256" x2="${officerX}" y2="272" stroke="${blocked || actualDistM < 1.7 ? '#9B2226' : '#1B4970'}" stroke-width="2" />
+        <rect x="${midX - 38}" y="252" width="76" height="24" rx="12" fill="#FFFFFF" stroke="${blocked || actualDistM < 1.7 ? '#9B2226' : '#1B4970'}" stroke-width="1.8" />
+        <text data-svg-label="dist" x="${midX}" y="268" text-anchor="middle" font-size="11.5" font-weight="800" fill="${blocked || actualDistM < 1.7 ? '#9B2226' : '#1B4970'}">${actualDistM.toFixed(1).replace('.', ',')} m</text>
+        <text x="280" y="298" text-anchor="middle" font-size="10" font-weight="700" fill="${tColor}">${postureTag}</text>
 
         <g class="svg-move" transform="translate(${bystanderX}, 136)">
           <rect x="-12" y="18" width="24" height="48" rx="7" fill="#64748B" />
-          <circle cx="0" cy="0" r="13" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" />
+          <circle cx="0" cy="0" r="13" fill="#E2E8F0" stroke="${tColor}" stroke-width="1.8" />
           <rect x="20" y="22" width="22" height="44" rx="7" fill="#94A3B8" />
-          <circle cx="31" cy="6" r="12" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" />
+          <circle cx="31" cy="6" r="12" fill="#E2E8F0" stroke="${tColor}" stroke-width="1.5" />
           <text x="15" y="88" text-anchor="middle" font-size="9.5" fill="#475569" font-weight="700">Omstanders</text>
         </g>
 
         ${bubbleText && !blocked ? `
-          <rect x="172" y="14" width="268" height="36" rx="8" fill="#FFF5E5" stroke="#B45309" stroke-width="1.8" />
-          <text x="306" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7D4400">“${bubbleText}”</text>
+          <rect x="172" y="14" width="278" height="36" rx="8" fill="#FFF5E5" stroke="#B45309" stroke-width="1.8" />
+          <text x="311" y="36" text-anchor="middle" font-size="10.2" font-weight="700" fill="#7D4400">“${bubbleText}”</text>
         ` : ''}
 
         ${blocked ? `
@@ -2063,7 +2293,7 @@ const SVGScenes = {
 };
 
     
-/* ===== OEFENING 2: BEWONERS AANSPREKEN – ZICHTKEGEL, GESPREKSREPARATIE & SOCIALE KAART (P1-K1-W1, p. 23) ===== */
+/* ===== OEFENING 2: BEWONERS AANSPREKEN – POSITIEWISSEL, AFSTAND, DOORGANG, OMSTANDERS & SOCIALE KAART (P1-K1-W1, p. 23) ===== */
 const Game2 = {
   id: 'oef2',
   title: '2. Bewoners aanspreken & bemiddelen',
@@ -2072,16 +2302,16 @@ const Game2 = {
   variants: [
     {
       name: 'Dienst A: Bewoner Bakker vs. jongeren',
-      brief: 'Op het Zonplein ontstaat spanning tussen fictieve bewoner Mevr. Bakker en drie jongeren bij het bankje over het volume van een speaker. Kies eerst je benaderpositie op het plein, bemiddel neutraal en koppel daarna de juiste ketenpartner uit de sociale kaart.',
+      brief: 'Op het Zonplein ontstaat spanning tussen fictieve bewoner Mevr. Bakker en drie jongeren bij het bankje over het volume van een speaker. Kies je positie én spreekafstand, let op het effect voor doorgang en omstanders, bemiddel neutraal en koppel de ketenpartner.',
       labelA: 'Mevr. Bakker',
       labelB: 'Jongeren',
       rounds: [
         {
           prompt: 'Beide partijen kijken jou afwachtend aan. Mevr. Bakker roept: “Ze zetten elke dag de boel op stelten!” Hoe open je het gesprek?',
           options: [
-            { id: 'r1a', ok: true, reward: 'Neutrale taal', dA: 15, dB: 18, text: '“Goedemiddag. Ik hoor dat het geluid hier voor wrijving zorgt. Ik wil graag rustig van beide kanten horen wat er speelt.”', fb: 'Neutrale taal beloond: je kiest geen partij en geeft beide kanten ruimte om hun verhaal te doen.' },
-            { id: 'r1b', ok: false, who: 'B', bubble: 'U luistert niet eens naar ons!', dA: 5, dB: -22, text: '“Goedemiddag jongens. Mevr. Bakker heeft last van jullie muziek en vraagt terecht of die speaker nu direct helemaal uit kan.”', fb: 'Gevolg: de jongeren draaien zich weg omdat je zonder wederhoor partij kiest. Herstel eerst het contact.', hint: 'Erken dat je te snel conclusies trok en vraag alsnog neutraal naar hun kant.' },
-            { id: 'r1c', ok: false, who: 'A', bubble: 'U neemt mijn klacht niet serieus!', dA: -22, dB: 5, text: '“Goedemiddag mevrouw. Overdag op een openbaar buurtplein mag muziek nu eenmaal, dus u zult hier wat rekening mee moeten houden.”', fb: 'Gevolg: Mevr. Bakker voelt zich afgescheept en verheft haar stem. Herstel eerst het contact.', hint: 'Erken haar last zonder direct iemand de schuld te geven.' }
+            { id: 'r1a', ok: true, reward: 'Neutrale taal', dA: 15, dB: 18, text: '“Goedemiddag. Ik hoor dat het geluid hier voor wrijving zorgt. Ik wil graag rustig van beide kanten horen wat er speelt.”', fb: 'Neutrale toon werkt direct door: beide partijen blijven open, omstanders lopen rustig door en de doorgang blijft vrij.' },
+            { id: 'r1b', ok: false, who: 'B', bubble: 'U luistert niet eens naar ons!', dA: 5, dB: -22, text: '“Goedemiddag jongens. Mevr. Bakker heeft last van jullie muziek en vraagt terecht of die speaker nu direct helemaal uit kan.”', fb: 'Gevolg: eenzijdige toon roept weerstand op; omstanders blijven gespannen staan en versmallen de doorgang. Herstel het contact.', hint: 'Erken dat je te snel conclusies trok en vraag alsnog neutraal naar hun kant.' },
+            { id: 'r1c', ok: false, who: 'A', bubble: 'U neemt mijn klacht niet serieus!', dA: -22, dB: 5, text: '“Goedemiddag mevrouw. Overdag op een openbaar buurtplein mag muziek nu eenmaal, dus u zult hier wat rekening mee moeten houden.”', fb: 'Gevolg: Mevr. Bakker verheft haar stem en omstanders schuiven nieuwsgierig dichterbij. Herstel eerst het contact.', hint: 'Erken haar last zonder direct iemand de schuld te geven.' }
           ],
           repairOptions: [
             { id: 'rep1', ok: true, text: '“Excuses, ik ging te snel voorbij aan uw kant. Ik wil eerst van u allebei rustig horen hoe u dit ervaart.”' },
@@ -2091,9 +2321,9 @@ const Game2 = {
         {
           prompt: 'Mevr. Bakker werkt thuis aan de voorzijde; de jongeren zeggen dat ze nergens anders mogen zitten. Hoe bouw je samen draagvlak?',
           options: [
-            { id: 'r2a', ok: true, reward: 'Hoor & wederhoor', quiet: true, dA: 15, dB: 16, text: '“U wilt rustig kunnen werken en jullie willen elkaar ontmoeten. Welke afspraak over volume en plek werkt voor allebei?”', fb: 'Sterk bemiddeld: je vat beide belangen neutraal samen; de jongeren zetten de speaker direct lager.' },
-            { id: 'r2b', ok: false, who: 'B', bubble: 'Zij begon meteen te schreeuwen!', dA: -10, dB: -14, text: '“Laten we eerst even helder krijgen wie er precies begon met schreeuwen toen de muziek vanmiddag harder werd gezet.”', fb: 'Gevolg: beide partijen schieten terug in verwijten. Herstel het gesprek terug naar een oplossing.', hint: 'Richt het gesprek op wederzijdse belangen in plaats van de schuldvraag.' },
-            { id: 'r2c', ok: false, who: 'B', bubble: 'Wij hebben hier ook recht te zitten!', dA: 0, dB: -18, text: '“Om verdere onrust te voorkomen stel ik voor dat jullie vandaag gewoon naar een ander plein verderop in de wijk gaan.”', fb: 'Gevolg: eenzijdig wegsturen roept direct weerstand op. Herstel met een voorstel voor beide kanten.', hint: 'Zoek binnen P1-K1-W1 draagvlak bij beide partijen.' }
+            { id: 'r2a', ok: true, reward: 'Hoor & wederhoor', quiet: true, dA: 15, dB: 16, text: '“U wilt rustig kunnen werken en jullie willen elkaar ontmoeten. Welke afspraak over volume en plek werkt voor allebei?”', fb: 'Sterk bemiddeld: de speaker gaat direct lager, de sfeer op het plein ontspant en passanten lopen vrij langs.' },
+            { id: 'r2b', ok: false, who: 'B', bubble: 'Zij begon meteen te schreeuwen!', dA: -10, dB: -14, text: '“Laten we eerst even helder krijgen wie er precies begon met schreeuwen toen de muziek vanmiddag harder werd gezet.”', fb: 'Gevolg: het gesprek schiet terug in verwijten en trekt weer omstanders aan. Herstel terug naar een gezamenlijke oplossing.', hint: 'Richt het gesprek op wederzijdse belangen in plaats van de schuldvraag.' },
+            { id: 'r2c', ok: false, who: 'B', bubble: 'Wij hebben hier ook recht te zitten!', dA: 0, dB: -18, text: '“Om verdere onrust te voorkomen stel ik voor dat jullie vandaag gewoon naar een ander plein verderop in de wijk gaan.”', fb: 'Gevolg: eenzijdig wegsturen verhoogt de weerstand en houdt het plein onrustig. Herstel met een gezamenlijk voorstel.', hint: 'Zoek binnen P1-K1-W1 draagvlak bij beide partijen.' }
           ],
           repairOptions: [
             { id: 'rep1', ok: true, text: '“Laten we vooruitkijken in plaats van terug. Hoe kunnen jullie hier blijven zitten terwijl het thuis rustig blijft?”' },
@@ -2102,7 +2332,7 @@ const Game2 = {
         }
       ],
       socialMap: {
-        prompt: 'Sociale kaart (stap 3): de speaker staat zachter, maar er is wekelijks wrijving rond een vaste ontmoetingsplek voor jongeren. Welke ketenpartner schakel je in en waarom?',
+        prompt: 'Sociale kaart (stap 3): de speaker staat zachter, maar er is wekelijks wrijving rond een vaste ontmoetingsplek voor jongeren. Welke ketenpartner schakel je in?',
         correctPartner: 'jongerenwerk',
         partners: [
           { id: 'jongerenwerk', name: 'Jongerenwerk', desc: 'Contact opbouwen met jeugdgroepen en alternatieve ontmoetingsplekken bespreken' },
@@ -2115,16 +2345,16 @@ const Game2 = {
     },
     {
       name: 'Dienst B: Ondernemer El Amrani vs. spelende jeugd',
-      brief: 'Op het Zonplein beklaagt fictieve winkelier Dhr. El Amrani zich over jeugd die met een bal vlak bij zijn etalage speelt. Kies je positie op het plein, bemiddel neutraal en koppel daarna de juiste ketenpartner.',
+      brief: 'Op het Zonplein beklaagt fictieve winkelier Dhr. El Amrani zich over jeugd die met een bal vlak bij zijn etalage speelt. Kies positie én afstand met oog voor doorgang en omstanders, bemiddel neutraal en koppel de ketenpartner.',
       labelA: 'Dhr. El Amrani',
       labelB: 'Spelende jeugd',
       rounds: [
         {
           prompt: 'Dhr. El Amrani wijst geïrriteerd naar een bal bij zijn deur. De jongeren roepen dat ze niks hebben geraakt. Hoe open je het gesprek?',
           options: [
-            { id: 'r1a', ok: true, reward: 'Neutrale taal', dA: 15, dB: 18, text: '“Goedemiddag. Ik hoor zorgen over de winkelruit en ik zie dat jullie willen voetballen. Laten we rustig van beide kanten kijken.”', fb: 'Neutrale taal beloond: beide partijen voelen zich gehoord en de toon blijft rustig.' },
-            { id: 'r1b', ok: false, who: 'B', bubble: 'We hebben niks kapot gemaakt!', dA: 5, dB: -22, text: '“Goedemiddag jongens. Jullie zien zelf ook dat een bal vlak voor een grote winkelruit gevaarlijk is, dus stop er meteen mee.”', fb: 'Gevolg: de groep reageert defensief en draait weg. Herstel eerst het contact.', hint: 'Begin neutraal zonder verwijt en vraag naar beide kanten.' },
-            { id: 'r1c', ok: false, who: 'A', bubble: 'Moet mijn ruit eerst stuk dan?!', dA: -22, dB: 5, text: '“Goedemiddag meneer. Zolang de ruit nog helemaal heel is hebben de jongens niets beschadigd, dus u maakt zich te snel druk.”', fb: 'Gevolg: Dhr. El Amrani raakt gefrustreerd. Herstel eerst het gesprek.', hint: 'Neem het risico op schade serieus zonder de jeugd aan te vallen.' }
+            { id: 'r1a', ok: true, reward: 'Neutrale taal', dA: 15, dB: 18, text: '“Goedemiddag. Ik hoor zorgen over de winkelruit en ik zie dat jullie willen voetballen. Laten we rustig van beide kanten kijken.”', fb: 'Neutrale taal beloond: beide partijen blijven ontspannen en de stoep blijft rustig toegankelijk.' },
+            { id: 'r1b', ok: false, who: 'B', bubble: 'We hebben niks kapot gemaakt!', dA: 5, dB: -22, text: '“Goedemiddag jongens. Jullie zien zelf ook dat een bal vlak voor een grote winkelruit gevaarlijk is, dus stop er meteen mee.”', fb: 'Gevolg: de groep reageert defensief en voorbijgangers blijven gespannen kijken. Herstel eerst het contact.', hint: 'Begin neutraal zonder verwijt en vraag naar beide kanten.' },
+            { id: 'r1c', ok: false, who: 'A', bubble: 'Moet mijn ruit eerst stuk dan?!', dA: -22, dB: 5, text: '“Goedemiddag meneer. Zolang de ruit nog helemaal heel is hebben de jongens niets beschadigd, dus u maakt zich te snel druk.”', fb: 'Gevolg: Dhr. El Amrani verheft zijn stem waardoor omstanders stil blijven staan. Herstel het gesprek.', hint: 'Neem het risico op schade serieus zonder de jeugd aan te vallen.' }
           ],
           repairOptions: [
             { id: 'rep1', ok: true, text: '“Mijn excuus, ik reageerde te kort. Ik wil graag zowel uw zorg om de ruit als jullie verhaal rustig horen.”' },
@@ -2134,9 +2364,9 @@ const Game2 = {
         {
           prompt: 'Dhr. El Amrani vreest ruitschade; de jeugd zegt dat het speelveldje aan de overkant vol plassen staat. Wat stel je voor?',
           options: [
-            { id: 'r2a', ok: true, reward: 'Hoor & wederhoor', quiet: true, dA: 16, dB: 15, text: '“Begrijpelijk van beide kanten. Is de open zijde bij het buurthuis — weg van de etalages — een veilige plek om over te tikken?”', fb: 'Goed bemiddeld: praktisch alternatief met draagvlak bij ondernemer én jeugd.' },
-            { id: 'r2b', ok: false, who: 'B', bubble: 'Waar moeten we dan heen?!', dA: -8, dB: -16, text: '“Over water op het speelveldje ga ik helaas niet; jullie moeten dat maar zelf bij de gemeente melden en hier weggaan.”', fb: 'Gevolg: weerstand stijgt en het probleem blijft bestaan. Herstel met een constructief voorstel.', hint: 'Denk praktisch mee op het plein én signaleer het kapotte veldje.' },
-            { id: 'r2c', ok: false, who: 'B', bubble: 'U pakt onze bal zomaar niet af!', dA: 0, dB: -18, text: '“Ik zeg het nog één keer duidelijk: als die bal nog een keer bij de winkel stuitert neem ik hem direct in beslag.”', fb: 'Gevolg: dreigen vergroot de weerstand onnodig. Herstel naar overleg.', hint: 'Geen dwang of dreigement: werk met draagvlak.' }
+            { id: 'r2a', ok: true, reward: 'Hoor & wederhoor', quiet: true, dA: 16, dB: 15, text: '“Begrijpelijk van beide kanten. Is de open zijde bij het buurthuis — weg van de etalages — een veilige plek om over te tikken?”', fb: 'Goed bemiddeld: praktisch alternatief met draagvlak; de doorgang langs de etalage is direct vrij.' },
+            { id: 'r2b', ok: false, who: 'B', bubble: 'Waar moeten we dan heen?!', dA: -8, dB: -16, text: '“Over water op het speelveldje ga ik helaas niet; jullie moeten dat maar zelf bij de gemeente melden en hier weggaan.”', fb: 'Gevolg: weerstand stijgt en omstanders blijven onrustig toekijken. Herstel met een constructief voorstel.', hint: 'Denk praktisch mee op het plein én signaleer het kapotte veldje.' },
+            { id: 'r2c', ok: false, who: 'B', bubble: 'U pakt onze bal zomaar niet af!', dA: 0, dB: -18, text: '“Ik zeg het nog één keer duidelijk: als die bal nog een keer bij de winkel stuitert neem ik hem direct in beslag.”', fb: 'Gevolg: dreigen vergroot de weerstand en trekt bekijks. Herstel naar overleg.', hint: 'Geen dwang of dreigement: werk met draagvlak.' }
           ],
           repairOptions: [
             { id: 'rep1', ok: true, text: '“Dat kwam te scherp over. Laten we samen kijken waar jullie veilig kunnen spelen zonder risico voor de etalage.”' },
@@ -2158,16 +2388,16 @@ const Game2 = {
     },
     {
       name: 'Dienst C: Bewoner Hendriks vs. hondenbezitter',
-      brief: 'Aan de rand van het speeltuintje op het Zonplein ontstaat discussie tussen fictieve bewoner Mevr. Hendriks en een hondenbezitter over een loslopende hond bij het grasveld. Kies je positie, bemiddel neutraal en kies de juiste ketenpartner.',
+      brief: 'Aan de rand van het speeltuintje op het Zonplein ontstaat discussie tussen fictieve bewoner Mevr. Hendriks en een hondenbezitter over een loslopende hond. Kies positie én afstand met oog voor doorgang en omstanders, bemiddel neutraal en kies de juiste ketenpartner.',
       labelA: 'Mevr. Hendriks',
       labelB: 'Hondenbezitter',
       rounds: [
         {
           prompt: 'Mevr. Hendriks roept dat kleine kinderen schrikken van de loslopende hond; de eigenaar zegt dat het dier “niets doet”. Hoe open je het gesprek?',
           options: [
-            { id: 'r1a', ok: true, reward: 'Neutrale taal', dA: 15, dB: 18, text: '“Goedemiddag. Ik merk dat u beiden anders kijkt naar het loslopen hier naast de speeltuin. Ik hoor graag eerst rustig beide kanten.”', fb: 'Neutrale taal beloond: beide betrokkenen blijven aanspreekbaar.' },
-            { id: 'r1b', ok: false, who: 'B', bubble: 'Er staat nergens een leesbaar bord!', dA: 5, dB: -22, text: '“Goedemiddag meneer. U weet zelf heel goed dat een hond bij een speeltuin niet los mag lopen, dus doe die riem nu meteen vast.”', fb: 'Gevolg: de eigenaar schiet in de verdediging. Herstel eerst het contact.', hint: 'Hoor eerst beide kanten voordat je een verzoek doet.' },
-            { id: 'r1c', ok: false, who: 'A', bubble: 'Mijn kind durft het gras niet op!', dA: -22, dB: 5, text: '“Goedemiddag mevrouw. Zolang de hond rustig blijft en niemand bijt is er eigenlijk geen groot probleem om over te twisten.”', fb: 'Gevolg: Mevr. Hendriks voelt zich niet gehoord. Herstel eerst het contact.', hint: 'Erken dat schrik bij kinderen reëel is, zonder de eigenaar aan te vallen.' }
+            { id: 'r1a', ok: true, reward: 'Neutrale taal', dA: 15, dB: 18, text: '“Goedemiddag. Ik merk dat u beiden anders kijkt naar het loslopen hier naast de speeltuin. Ik hoor graag eerst rustig beide kanten.”', fb: 'Neutrale taal beloond: beide betrokkenen blijven aanspreekbaar en ouders lopen rustig door.' },
+            { id: 'r1b', ok: false, who: 'B', bubble: 'Er staat nergens een leesbaar bord!', dA: 5, dB: -22, text: '“Goedemiddag meneer. U weet zelf heel goed dat een hond bij een speeltuin niet los mag lopen, dus doe die riem nu meteen vast.”', fb: 'Gevolg: de eigenaar schiet in de verdediging en omstanders blijven gespannen staan. Herstel eerst het contact.', hint: 'Hoor eerst beide kanten voordat je een verzoek doet.' },
+            { id: 'r1c', ok: false, who: 'A', bubble: 'Mijn kind durft het gras niet op!', dA: -22, dB: 5, text: '“Goedemiddag mevrouw. Zolang de hond rustig blijft en niemand bijt is er eigenlijk geen groot probleem om over te twisten.”', fb: 'Gevolg: Mevr. Hendriks voelt zich niet gehoord en verheft haar stem. Herstel eerst het contact.', hint: 'Erken dat schrik bij kinderen reëel is, zonder de eigenaar aan te vallen.' }
           ],
           repairOptions: [
             { id: 'rep1', ok: true, text: '“Excuses, ik sprong te snel naar een oordeel. Ik wil eerst van u beiden horen wat er precies speelt.”' },
@@ -2177,9 +2407,9 @@ const Game2 = {
         {
           prompt: 'De eigenaar wijst erop dat het aanlijnbordje door struiken overgroeid en onleesbaar is; Mevr. Hendriks wil dat kinderen veilig kunnen spelen. Hoe kom je tot een afspraak?',
           options: [
-            { id: 'r2a', ok: true, reward: 'Hoor & wederhoor', quiet: true, dA: 16, dB: 16, text: '“Goed dat u dat bordje noemt; ik geef dat door. Wilt u uw hond langs de speeltuin aanlijnen, zodat iedereen het grasveld prettig gebruikt?”', fb: 'Uitstekend bemiddeld: de eigenaar lijnt de hond direct aan en beide partijen zijn tevreden.' },
-            { id: 'r2b', ok: false, who: 'B', bubble: 'Dan had de gemeente dat moeten snoeien!', dA: -6, dB: -16, text: '“Dat een bordje is overgroeid is geen excuus; elke inwoner wordt geacht alle lokale regels uit het hoofd te kennen.”', fb: 'Gevolg: het gesprek verhardt direct. Herstel met een redelijke, gezamenlijke toon.', hint: 'Neem het signaal over het onleesbare bordje serieus (KD p. 11: check leesbaarheid borden!).' },
-            { id: 'r2c', ok: false, who: 'A', bubble: 'Dat lost nu toch niets op?!', dA: -16, dB: 0, text: '“Omdat het bordje niet goed zichtbaar is, kan ik vandaag helaas niets vragen en laat ik het hier verder bij.”', fb: 'Gevolg: Mevr. Hendriks blijft ongerust achter. Herstel door alsnog een vriendelijke afspraak te vragen.', hint: 'Ook bij een overgroeid bordje kun je beleefd een veilige pleinaanspraak voorstellen.' }
+            { id: 'r2a', ok: true, reward: 'Hoor & wederhoor', quiet: true, dA: 16, dB: 16, text: '“Goed dat u dat bordje noemt; ik geef dat door. Wilt u uw hond langs de speeltuin aanlijnen, zodat iedereen het grasveld prettig gebruikt?”', fb: 'Uitstekend bemiddeld: de hond gaat aan de lijn en het pad langs de speeltuin is direct weer ontspannen en vrij.' },
+            { id: 'r2b', ok: false, who: 'B', bubble: 'Dan had de gemeente dat moeten snoeien!', dA: -6, dB: -16, text: '“Dat een bordje is overgroeid is geen excuus; elke inwoner wordt geacht alle lokale regels uit het hoofd te kennen.”', fb: 'Gevolg: het gesprek verhardt en trekt omstanders aan. Herstel met een redelijke, gezamenlijke toon.', hint: 'Neem het signaal over het onleesbare bordje serieus (KD p. 11: check leesbaarheid borden!).' },
+            { id: 'r2c', ok: false, who: 'A', bubble: 'Dat lost nu toch niets op?!', dA: -16, dB: 0, text: '“Omdat het bordje niet goed zichtbaar is, kan ik vandaag helaas niets vragen en laat ik het hier verder bij.”', fb: 'Gevolg: Mevr. Hendriks blijft ongerust achter en het pad blijft gespannen. Herstel met een vriendelijke afspraak.', hint: 'Ook bij een overgroeid bordje kun je beleefd een veilige pleinaanspraak voorstellen.' }
           ],
           repairOptions: [
             { id: 'rep1', ok: true, text: '“Laat ik het anders zeggen: ik meld het overgroeide bordje én vraag of de hond hier langs de speeltuin aan de lijn kan.”' },
@@ -2215,6 +2445,8 @@ const Game2 = {
     this.state = {
       stage: 'position', // position | talk | social | done
       selectedPos: null,
+      prevPos: null,
+      distM: 2.2,
       posBlocked: false,
       roundIdx: 0,
       repairMode: false,
@@ -2266,19 +2498,44 @@ const Game2 = {
         </div>`;
     };
 
+    // Live ruimte-effecten (Doorgang, Omstanders, Zicht & rug)
+    const lowMood = Math.min(s.moodA, s.moodB) <= 38;
+    const highMood = Math.min(s.moodA, s.moodB) >= 65;
+    const isPos1 = s.selectedPos === 'pos1';
+    const isTooClose = s.distM < 1.7;
+    const distGood = s.distM >= 1.7 && s.distM <= 2.9;
+    const passageCls = isPos1 ? 'st-danger' : (isTooClose || lowMood || s.selectedPos === 'pos4' ? 'st-warn' : 'st-ok');
+    const passageVal = isPos1 ? 'Geblokkeerd' : (isTooClose || lowMood || s.selectedPos === 'pos4' ? 'Versmald' : 'Vrij');
+    const byCls = isPos1 ? 'st-danger' : (lowMood || isTooClose ? 'st-warn' : (highMood ? 'st-ok' : ''));
+    const byVal = isPos1 ? 'Schuiven dicht op' : (lowMood || isTooClose ? 'Kijken gespannen' : (highMood ? 'Lopen rustig door' : 'Op afstand'));
+    const sightCls = isPos1 ? 'st-danger' : (s.selectedPos === 'pos3' ? 'st-ok' : (s.selectedPos ? 'st-warn' : ''));
+    const sightVal = isPos1 ? 'Blinde hoek steeg' : (s.selectedPos === 'pos3' ? 'Open driehoek' : (s.selectedPos === 'pos2' ? 'Partijdig' : (s.selectedPos === 'pos4' ? 'Te ver weg' : 'Nog kiezen')));
+
+    const canStartTalk = s.selectedPos === 'pos3' && !s.posBlocked && distGood;
+
     let rightHtml = '';
     if (s.stage === 'position') {
       rightHtml = `
-        <h3 style="margin-top:0">Stap 1: Plaats de handhaver op het plein</h3>
-        <p style="font-size:0.89rem;color:var(--text-muted)">Klik op <strong>A, B, C of D</strong> op de kaart (of kies hieronder) en beoordeel direct wat je <strong>zichtkegel</strong> laat zien.</p>
+        <h3 style="margin-top:0">Stap 1: Benaderpositie &amp; spreekafstand</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted)">Kies <strong>A, B, C of D</strong> (klik op het plein of hieronder) en stel je spreekafstand in. Let links direct op het effect van een <strong>positiewissel</strong> voor zichtkegel, doorgang en omstanders.</p>
         <div class="choice-list">
           <button type="button" class="choice-btn ${s.selectedPos === 'pos1' ? 'selected' : ''}" data-pos-btn="pos1"><strong>Positie A:</strong> Tussen beide partijen bij de rand van de steeg</button>
           <button type="button" class="choice-btn ${s.selectedPos === 'pos2' ? 'selected' : ''}" data-pos-btn="pos2"><strong>Positie B:</strong> Vlak naast ${AppCore.esc(v.labelA)} aan de linkerzijde</button>
           <button type="button" class="choice-btn ${s.selectedPos === 'pos3' ? 'selected' : ''}" data-pos-btn="pos3"><strong>Positie C:</strong> Op het middenplein schuin voor beide partijen</button>
           <button type="button" class="choice-btn ${s.selectedPos === 'pos4' ? 'selected' : ''}" data-pos-btn="pos4"><strong>Positie D:</strong> Aan de overzijde van het plein bij de rand</button>
         </div>
-        <div style="margin-top:12px">
-          <button type="button" class="btn btn-primary" style="width:100%" id="g2-start-talk" ${s.selectedPos !== 'pos3' || s.posBlocked ? 'disabled' : ''}>
+        <div class="range-wrap" style="margin-top:10px">
+          <label for="g2-dist" style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:4px">
+            <span>Spreekafstand vanaf partijen</span><span>${s.distM.toFixed(1).replace('.', ',')} m</span>
+          </label>
+          <input id="g2-dist" type="range" min="1.0" max="3.5" step="0.1" value="${s.distM.toFixed(1)}" />
+          <div style="display:flex;justify-content:space-between;margin-top:6px;gap:8px">
+            <button type="button" class="btn btn-compact" id="g2-dist-minus">− 0,2 m</button>
+            <button type="button" class="btn btn-compact" id="g2-dist-plus">+ 0,2 m</button>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <button type="button" class="btn btn-primary" style="width:100%" id="g2-start-talk" ${canStartTalk ? '' : 'disabled'}>
             Start bemiddelingsgesprek →
           </button>
         </div>`;
@@ -2287,7 +2544,8 @@ const Game2 = {
       if (s.repairMode) {
         rightHtml = `
           <h3 style="margin-top:0">Herstel eerst het contact (ronde ${s.roundIdx + 1}/2)</h3>
-          <p style="font-size:0.9rem">Je vorige opmerking riep weerstand op (zie spraakballon op het plein). Kies de juiste <strong>herstelzin</strong> om het gesprek weer open te krijgen:</p>
+          <p style="font-size:0.89rem">Je vorige toon riep weerstand op; zie hoe omstanders dichterbij schuiven en de doorgang versmalt. Kies een kalme <strong>herstelzin</strong> om het plein weer open te krijgen:</p>
+          ${s.distM < 2.4 ? `<div style="margin-bottom:8px"><button type="button" class="btn btn-compact" id="g2-stepback">↔ Neem 0,4 m extra ruimte (nu ${s.distM.toFixed(1).replace('.', ',')} m)</button></div>` : ''}
           <div class="choice-list">
             ${round.repairOptions.map(o => `<button type="button" class="choice-btn" data-rep-id="${o.id}">${AppCore.esc(o.text)}</button>`).join('')}
           </div>`;
@@ -2316,7 +2574,7 @@ const Game2 = {
       rightHtml = `
         <div class="feedback feedback-ok" style="margin-top:0">
           <div class="feedback-title">✓ Oefening 2 voltooid — ${AppCore.esc(v.name)}</div>
-          <p style="margin:6px 0">Beide partijen zijn gehoord vanuit een open positie met zicht op de steeg, er ligt een werkbare pleinaanspraak en de juiste ketenpartner is gekoppeld (${s.errors} fout${s.errors === 1 ? '' : 'en'}).</p>
+          <p style="margin:6px 0">Je hebt een veilige positie en werkafstand met vrije doorgang gekozen, neutraal bemiddeld zodat omstanders rustig bleven en de juiste ketenpartner gekoppeld (${s.errors} fout${s.errors === 1 ? '' : 'en'}).</p>
           <button type="button" class="btn btn-primary" id="g2-again" style="margin-top:8px">Opnieuw (volgende dienst)</button>
         </div>`;
     }
@@ -2333,7 +2591,7 @@ const Game2 = {
 
     this.mountEl.innerHTML = `
       <div class="safety-banner">
-        <div><strong>Veiligheid &amp; houding:</strong> Kies een veilige positie met overzicht op betrokkenen en omgeving. Spreek neutraal aan; geen partij kiezen en geen dwang.</div>
+        <div><strong>Veiligheid &amp; houding:</strong> Positie, spreekafstand en toon werken direct door in de doorgang en houding van omstanders. Geen partij kiezen en geen dwang.</div>
       </div>
       <div class="card">
         <div class="task-header">
@@ -2354,15 +2612,15 @@ const Game2 = {
             <div>
               <h3>Bemiddelend aanspreken (P1-K1-W1)</h3>
               <ol>
-                <li>Kies een driehoekspositie met vrij zicht op beide partijen én doorgangen.</li>
-                <li>Open neutraal zonder schuldige aan te wijzen; herstel direct als toon scherp was.</li>
+                <li>Kies een driehoekspositie met vrije rug, werkbare afstand (ca. 1,8–2,8 m) en vrije doorgang.</li>
+                <li>Open neutraal zonder schuldige aan te wijzen; herstel direct als toon of afstand spanning geeft.</li>
                 <li>Hoor beide kanten, bouw draagvlak en schakel waar nodig een ketenpartner in.</li>
               </ol>
             </div>
             <div>
               <h3>Vaktaal &amp; lokale afspraken</h3>
               <ul>
-                <li><strong>Zichtkegel / vrije rug:</strong> altijd overzicht houden op achterliggende doorgangen.</li>
+                <li><strong>Positiewissel:</strong> bij oplopende spanning of bekijks verplaats je naar open zicht en vrije doorgang.</li>
                 <li><strong>Sociale kaart:</strong> netwerk van jongerenwerk, wijkbeheer en buurtsportcoach.</li>
                 <li><strong>Lokale afspraken:</strong> welke overlastregels lokaal gelden bespreek je met de docent.</li>
               </ul>
@@ -2371,19 +2629,24 @@ const Game2 = {
         </div>
         <div class="tool-tray">
           <span class="tool-label">Actief gereedschap:</span>
-          <span class="tool-btn ${s.stage === 'position' ? 'active' : ''}">🧭 Plein-zichtkegel</span>
+          <span class="tool-btn ${s.stage === 'position' ? 'active' : ''}">🧭 Plein-zichtkegel &amp; afstand</span>
           <span class="tool-btn ${s.stage === 'talk' ? 'active' : ''}">💬 Bemiddelingsgesprek</span>
           <span class="tool-btn ${s.stage === 'social' ? 'active' : ''}">🗺 Sociale kaart</span>
         </div>
         <div class="step-bar">
-          <div class="step-chip ${stepNum > 1 ? 'done' : 'active'}">${stepNum > 1 ? '✓' : '1'}. Benaderpositie</div>
+          <div class="step-chip ${stepNum > 1 ? 'done' : 'active'}">${stepNum > 1 ? '✓' : '1'}. Positie &amp; afstand</div>
           <div class="step-chip ${stepNum > 2 ? 'done' : (stepNum === 2 ? 'active' : '')}">${stepNum > 2 ? '✓' : '2'}. Neutraal bemiddelen</div>
           <div class="step-chip ${stepNum > 3 ? 'done' : (stepNum === 3 ? 'active' : '')}">${stepNum > 3 ? '✓' : '3'}. Sociale kaart</div>
         </div>
         <div class="workspace-grid">
           <div>
             <div class="scene-box">
-              ${SVGScenes.aansprekenScene(this.variantIdx, s.selectedPos, s.moodA, s.moodB, s.stage === 'position' ? 'position' : 'talk', s.quietSpeaker, s.repairBubble)}
+              ${SVGScenes.aansprekenScene(this.variantIdx, s.selectedPos, s.moodA, s.moodB, s.stage === 'position' ? 'position' : 'talk', s.quietSpeaker, s.repairBubble, { distM: s.distM, prevPos: s.prevPos })}
+              <div class="status-strip">
+                <div class="status-pill-mini ${passageCls}"><span>Doorgang</span><strong>${passageVal}</strong></div>
+                <div class="status-pill-mini ${byCls}"><span>Omstanders</span><strong>${byVal}</strong></div>
+                <div class="status-pill-mini ${sightCls}"><span>Zicht &amp; rug</span><strong>${sightVal}</strong></div>
+              </div>
             </div>
             <div class="meter-group">
               ${moodBar(v.labelA, s.moodA)}
@@ -2407,66 +2670,92 @@ const Game2 = {
 
     const helpBtn = this.mountEl.querySelector('#g2-help-toggle');
     if (helpBtn) helpBtn.addEventListener('click', () => { s.helpOpen = !s.helpOpen; this.render(); });
-
     const hintBtn = this.mountEl.querySelector('#g2-show-hint');
     if (hintBtn) hintBtn.addEventListener('click', () => { s.showHint = true; this.render(); });
 
-    const selectPosition = (posId) => {
+    const evaluatePosition = (posId, countErr) => {
+      if (s.selectedPos && s.selectedPos !== posId) s.prevPos = s.selectedPos;
       s.selectedPos = posId;
       s.showHint = false;
       if (posId === 'pos1') {
         s.posBlocked = true;
-        s.errors += 1;
+        if (countErr) s.errors += 1;
         s.moodA = Math.max(20, s.moodA - 10);
         s.moodB = Math.max(20, s.moodB - 15);
         AppCore.beep('danger');
         s.feedback = {
           type: 'danger',
-          title: 'VEILIGHEIDSBLOKKADE — Blinde hoek achter je rug',
-          text: 'Je staat tussen beide partijen met je rug naar de steeg (rode zone). Gesprek starten is geblokkeerd tot je een veilige positie kiest.',
-          hint: 'Kies de positie waarbij de groene zichtkegel beide partijen én de steeg omvat.'
+          title: 'VEILIGHEIDSBLOKKADE — Blinde hoek & geblokkeerde doorgang',
+          text: 'Je staat tussen beide partijen met je rug naar de steeg. De doorgang raakt geblokkeerd en omstanders schuiven dicht op. Kies een open positie.',
+          hint: 'Wissel naar de positie op het open middenplein met vrij zicht op beide partijen én de steeg.'
         };
       } else if (posId === 'pos2') {
         s.posBlocked = false;
-        s.errors += 1;
-        s.moodB = Math.max(25, s.moodB - 15);
+        if (countErr) s.errors += 1;
+        s.moodB = Math.max(25, s.moodB - 14);
         AppCore.beep('err');
         s.feedback = {
           type: 'warn',
-          title: 'Partijdige opstelling — herstel je positie',
-          text: `Door naast ${v.labelA} te gaan staan, lijkt het voor ${v.labelB} alsof je al partij kiest. De andere partij sluit zich af.`,
-          hint: 'Ga neutraal op het open middenplein voor beide partijen staan.'
+          title: 'Partijdige opstelling — wissel van positie',
+          text: `Door strak naast ${v.labelA} te gaan staan, lijkt het voor ${v.labelB} alsof je al partij kiest.`,
+          hint: 'Kies een neutrale driehoekspositie zodat beide partijen zich gelijkwaardig voelen.'
         };
       } else if (posId === 'pos4') {
         s.posBlocked = false;
-        s.errors += 1;
+        if (countErr) s.errors += 1;
         s.moodA = Math.max(30, s.moodA - 10);
         AppCore.beep('err');
         s.feedback = {
           type: 'warn',
-          title: 'Te grote afstand — niet werkbaar',
-          text: 'Vanaf de overzijde praten maakt een rustig gesprek onmogelijk en trekt onnodig bekijks.',
-          hint: 'Kom op een normale, veilige spreekafstand voor beide partijen staan.'
+          title: 'Te grote afstand — trekt omstanders aan',
+          text: 'Roepen vanaf de overzijde maakt een rustig gesprek onmogelijk en laat passanten vertragen om mee te kijken.',
+          hint: 'Wissel naar een centrale, normale spreekafstand op het middenplein.'
         };
       } else {
         s.posBlocked = false;
-        s.moodA = 55;
-        s.moodB = 55;
-        AppCore.beep('ok');
-        s.feedback = {
-          type: 'ok',
-          title: 'Veilige en neutrale benaderpositie',
-          text: 'De groene zichtkegel laat zien dat je overzicht hebt op beide partijen én de steeg. Start het gesprek.'
-        };
+        if (s.distM < 1.7) {
+          s.moodA = 42; s.moodB = 38;
+          s.feedback = { type: 'warn', title: 'Positie goed, maar afstand te kort', text: 'Op minder dan 1,7 m schuiven omstanders gespannen dichterbij en wordt de doorgang krap. Vergroot je spreekafstand.', hint: 'Stel de spreekafstand in rond 1,8 tot 2,6 meter.' };
+        } else if (s.distM > 2.9) {
+          s.moodA = 44; s.moodB = 44;
+          s.feedback = { type: 'warn', title: 'Positie goed, maar afstand erg ruim', text: 'Boven 2,9 m moet je harder spreken waardoor voorbijgangers meeluisteren. Kom iets dichterbij.', hint: 'Stel de spreekafstand in rond 1,8 tot 2,6 meter.' };
+        } else {
+          s.moodA = 56; s.moodB = 56;
+          AppCore.beep('ok');
+          s.feedback = {
+            type: 'ok',
+            title: s.prevPos && s.prevPos !== 'pos3' ? 'Positiewissel geslaagd — doorgang & zicht open' : 'Veilige, neutrale opstelling met vrije doorgang',
+            text: `Open zichtkegel op ${s.distM.toFixed(1).replace('.', ',')} m met vrije rug naar de steeg; passanten kunnen vrij doorlopen.`
+          };
+        }
       }
       this.render();
     };
 
     if (s.stage === 'position') {
-      AppCore.bindSvgButtons(this.mountEl, 'data-pos', selectPosition);
+      AppCore.bindSvgButtons(this.mountEl, 'data-pos', (id) => evaluatePosition(id, true));
       this.mountEl.querySelectorAll('[data-pos-btn]').forEach(btn => {
-        btn.addEventListener('click', () => selectPosition(btn.getAttribute('data-pos-btn')));
+        btn.addEventListener('click', () => evaluatePosition(btn.getAttribute('data-pos-btn'), true));
       });
+      const updateDist = (val, keepFocus) => {
+        s.distM = Math.max(1.0, Math.min(3.5, Math.round(val * 10) / 10));
+        if (s.selectedPos === 'pos3') {
+          evaluatePosition('pos3', false);
+        } else {
+          this.render();
+        }
+        if (keepFocus) {
+          const el = this.mountEl.querySelector('#g2-dist');
+          if (el) el.focus();
+        }
+      };
+      const sl = this.mountEl.querySelector('#g2-dist');
+      if (sl) sl.addEventListener('input', (e) => updateDist(parseFloat(e.target.value), true));
+      const mi = this.mountEl.querySelector('#g2-dist-minus');
+      if (mi) mi.addEventListener('click', () => updateDist(s.distM - 0.2, false));
+      const pl = this.mountEl.querySelector('#g2-dist-plus');
+      if (pl) pl.addEventListener('click', () => updateDist(s.distM + 0.2, false));
+
       const startBtn = this.mountEl.querySelector('#g2-start-talk');
       if (startBtn) startBtn.addEventListener('click', () => {
         s.stage = 'talk';
@@ -2478,6 +2767,15 @@ const Game2 = {
 
     if (s.stage === 'talk') {
       const round = s.shuffledRounds[s.roundIdx];
+      const sb = this.mountEl.querySelector('#g2-stepback');
+      if (sb) sb.addEventListener('click', () => {
+        s.distM = Math.min(2.6, Math.round((s.distM + 0.4) * 10) / 10);
+        s.moodA = Math.min(100, s.moodA + 6);
+        s.moodB = Math.min(100, s.moodB + 6);
+        AppCore.beep('ok');
+        this.render();
+      });
+
       if (s.repairMode) {
         this.mountEl.querySelectorAll('[data-rep-id]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -2485,14 +2783,14 @@ const Game2 = {
             if (rep.ok) {
               s.repairMode = false;
               s.repairBubble = null;
-              s.moodA = Math.min(100, s.moodA + 10);
-              s.moodB = Math.min(100, s.moodB + 10);
+              s.moodA = Math.min(100, Math.max(52, s.moodA + 14));
+              s.moodB = Math.min(100, Math.max(52, s.moodB + 14));
               AppCore.beep('ok');
-              s.feedback = { type: 'ok', title: 'Contact hersteld', text: 'Goede reparatiezin: beide partijen luisteren weer. Kies nu een sterke neutrale vervolgstap.' };
+              s.feedback = { type: 'ok', title: 'Contact & pleinrust hersteld', text: 'Goede reparatiezin: omstanders lopen weer door en beide partijen luisteren. Kies nu een sterke neutrale vervolgstap.' };
             } else {
               s.errors += 1;
               AppCore.beep('err');
-              s.feedback = { type: 'warn', title: 'Nog te defensief', text: 'Een verwijtende toon houdt de weerstand hoog. Erken rustig dat je te snel ging en bied ruimte.' };
+              s.feedback = { type: 'warn', title: 'Nog te defensief', text: 'Een verwijtende toon houdt de spanning en het bekijks hoog. Erken rustig dat je te snel ging en bied ruimte.' };
             }
             this.render();
           });
@@ -2519,7 +2817,7 @@ const Game2 = {
               s.repairMode = true;
               s.repairBubble = { who: opt.who || 'B', text: opt.bubble || 'Zo praten we niet verder!' };
               AppCore.beep('err');
-              s.feedback = { type: 'warn', title: 'Sfeer zakt — herstel eerst het contact', text: opt.fb, hint: opt.hint };
+              s.feedback = { type: 'warn', title: 'Sfeer zakt — omstanders reageren', text: opt.fb, hint: opt.hint };
               s.showHint = false;
             }
             this.render();
@@ -2536,8 +2834,8 @@ const Game2 = {
           this.render();
         });
       });
-      const confP = this.mountEl.querySelector('#g2-confirm-partner');
-      if (confP) confP.addEventListener('click', () => {
+      const cBtn = this.mountEl.querySelector('#g2-confirm-partner');
+      if (cBtn) cBtn.addEventListener('click', () => {
         if (s.selectedPartner === v.socialMap.correctPartner) {
           AppCore.beep('ok');
           if (!s.rewards.includes('Ketenpartner gekoppeld')) s.rewards.push('Ketenpartner gekoppeld');

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 4 – Feitelijk rapporteren & 7-W-mutatie | MBO College Zuidoost</title>
   <style>
-
+/* Offline-safe system font stack (Figtree if locally installed, fallback Helvetica/Arial; zero external connections) */
 
 :root {
   --text: #36404D;
@@ -1211,6 +1211,155 @@ body.is-embed .header-inner { padding: 8px 14px; }
   * { transition: none !important; animation: none !important; }
 }
 
+/* Ronde 3: Source tags, status strip, timeline dienstverslag, handover fail simulation, shift log */
+.source-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.source-tag.src-eigen { background: #EBF7F0; border-color: #82C4A0; color: #165B3A; }
+.source-tag.src-verklaring { background: #ECF4FB; border-color: #93BDE0; color: #1B4970; }
+.source-tag.src-aanname { background: #FFF5E5; border-color: #E6AE5C; color: #7D4400; }
+.source-tag.src-spoor { background: #EEF2FF; border-color: #A5B4FC; color: #3730A3; }
+
+.chip-move-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.chip-mini-btn {
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+}
+.chip-mini-btn:hover { border-color: var(--info-text); background: var(--info-bg); }
+
+.status-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+@media (max-width: 640px) {
+  .status-strip { grid-template-columns: 1fr; }
+}
+.status-pill-mini {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  font-size: 0.79rem;
+}
+.status-pill-mini span { display: block; color: var(--text-muted); font-size: 0.71rem; text-transform: uppercase; font-weight: 700; }
+.status-pill-mini strong { font-size: 0.83rem; }
+.status-pill-mini.st-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+.status-pill-mini.st-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+.status-pill-mini.st-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+
+/* Oefening 4: Bedienbaar tijdlijn-dienstverslag & overdracht-foutsimulatie */
+.timeline-report {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  background: #FCFDFE;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  align-items: start;
+}
+.tl-time {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--info-text);
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: 5px;
+  padding: 3px 6px;
+  text-align: center;
+}
+.tl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.tl-missing-slot {
+  width: 100%;
+  text-align: left;
+  background: #FFF9EB;
+  border: 2px dashed #D97706;
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #7D4400;
+  cursor: pointer;
+}
+.tl-missing-slot:hover, .tl-missing-slot.active { background: #FEF3C7; border-color: #B45309; }
+.tl-filled-fact {
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.87rem;
+  color: var(--ok-text);
+}
+.handover-fail-box {
+  background: #FDF2F2;
+  border: 2px solid #C95B5B;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-top: 12px;
+  animation: popIn 0.2s ease;
+}
+.handover-fail-box h4 {
+  margin: 0 0 6px 0;
+  color: #6E1414;
+  font-size: 0.92rem;
+}
+.handover-fail-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  color: #6E1414;
+}
+.handover-fail-box li { margin-bottom: 4px; }
+
+/* Oefening 5: Live dienstlogboek uit fasen 1-3 in fase 4 */
+.shift-log-box {
+  background: #F1F5F9;
+  border: 1.5px solid #94A3B8;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.84rem;
+}
+.shift-log-box h4 { margin: 0 0 6px 0; font-size: 0.86rem; color: var(--slate-dark); }
+.shift-log-box ul { margin: 0; padding-left: 17px; }
+.shift-log-box li { margin-bottom: 4px; }
+
 /* Print / PDF styling */
 @media print {
   body { background: #FFFFFF !important; }
@@ -1444,8 +1593,8 @@ const SVGScenes = {
       </svg>`;
   },
 
-  // Oefening 1: Zonplein (0=Middag, 1=Avond, 2=Ochtend marktopbouw)
-  zonpleinMap(variantIdx, inspectedIds, activeId) {
+  // Oefening 1: Zonplein (0=Middag, 1=Avond, 2=Ochtend marktopbouw) — met zichtlijn melder, wisselende sporen & 2e getuige (h6)
+  zonpleinMap(variantIdx, inspectedIds, activeId, showSightline = false) {
     const isEvening = variantIdx === 1;
     const isMorning = variantIdx === 2;
     const sky = isEvening ? '#C7D2E2' : (isMorning ? '#DCEBF7' : '#E3ECF5');
@@ -1461,12 +1610,25 @@ const SVGScenes = {
       return `
         <g class="svg-hotspot" data-hs="${id}" tabindex="0" role="button" aria-label="${label}${done ? ' (bekeken)' : ''}">
           ${done && !isAct ? '' : `<circle class="pulse-ring" cx="${x}" cy="${y}" r="22" fill="none" stroke="${ring}" stroke-width="2.2" />`}
-          <circle class="hs-ring" cx="${x}" cy="${y}" r="16" fill="${fill}" stroke="#FFFFFF" stroke-width="2.5" />
-          <text x="${x}" y="${y + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">${done && !isAct ? '✓' : num}</text>
+          <circle class="hs-ring" cx="${x}" cy="${y}" r="15.5" fill="${fill}" stroke="#FFFFFF" stroke-width="2.5" />
+          <text x="${x}" y="${y + 5}" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">${done && !isAct ? '✓' : num}</text>
         </g>`;
     };
 
+    // Zichtlijn melder (toont zichtbare strook vs. blinde hoek achter plantenbak/luifel/kraam!)
+    const sightlineSvg = showSightline ? `
+      <g opacity="0.95">
+        <polygon points="174,102 252,114 252,190 46,196" fill="rgba(245,158,11,0.16)" stroke="#B45309" stroke-width="1.5" stroke-dasharray="5 4" />
+        <polygon points="246,120 352,116 544,218 220,256" fill="rgba(185,28,28,0.14)" stroke="#9B2226" stroke-width="1.5" stroke-dasharray="4 3" />
+        <rect x="242" y="206" width="150" height="22" rx="5" fill="#FFFFFF" stroke="#9B2226" stroke-width="1.4" />
+        <text x="317" y="221" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9B2226">Blinde hoek melder (plantenbak)</text>
+      </g>
+    ` : '';
+
     const variantObjects = isEvening ? `
+      <!-- Windrichting & losse takken (sporen Variant B) -->
+      <path d="M214 248 Q242 238 268 248 M218 260 Q246 250 272 260" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+      <path d="M138 286 L154 278 M146 292 L162 288" stroke="#6B4F3B" stroke-width="2.2" stroke-linecap="round" />
       <g transform="translate(116, 134)">
         <ellipse cx="0" cy="48" rx="40" ry="18" fill="rgba(15,23,42,0.18)" />
         <rect x="-4" y="0" width="8" height="50" rx="3" fill="#475569" />
@@ -1483,20 +1645,21 @@ const SVGScenes = {
         <text x="44" y="47" text-anchor="middle" font-size="10" fill="#36404D" font-weight="700">Omgevallen fiets</text>
       </g>
     ` : (isMorning ? `
-      <!-- Variant C: Marktafvalcontainer met vergunningssticker + weggewaaide kartondozen -->
+      <!-- Variant C: Marktafvalcontainer met vergunningssticker + windpijlen & kartonspoor -->
+      <path d="M126 218 Q166 208 206 226 M132 272 Q170 264 212 276" fill="none" stroke="#1B4970" stroke-width="2" stroke-dasharray="5 3" opacity="0.65" />
       <g transform="translate(48, 222)">
         <rect x="8" y="2" width="76" height="38" rx="5" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2" />
         <rect x="18" y="10" width="56" height="14" rx="2" fill="#DBEAFE" />
         <text x="46" y="20" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1E3A8A">MARKTAFVAL</text>
-        <!-- Weggewaaide dozen -->
         <rect x="96" y="12" width="18" height="14" rx="2" fill="#D4A373" stroke="#9C6644" transform="rotate(14 105 19)" />
         <rect x="114" y="28" width="16" height="12" rx="2" fill="#C69363" stroke="#9C6644" transform="rotate(-10 122 34)" />
         <text x="58" y="56" text-anchor="middle" font-size="10" fill="#36404D" font-weight="700">Marktcontainer &amp; karton</text>
       </g>
     ` : `
+      <!-- Variant A: Dubbele bestelbus-bandensporen + afgebroken wielstuk + kliko -->
       <g transform="translate(52, 222)">
-        <path d="M-18 36 Q32 28 84 40" fill="none" stroke="#4B5563" stroke-width="5" stroke-dasharray="6 3" opacity="0.55" />
-        <path d="M-14 44 Q36 36 88 48" fill="none" stroke="#4B5563" stroke-width="4" stroke-dasharray="6 3" opacity="0.4" />
+        <path d="M-24 36 Q32 26 112 42" fill="none" stroke="#374151" stroke-width="5.5" stroke-dasharray="7 3" opacity="0.65" />
+        <path d="M-20 46 Q36 36 116 52" fill="none" stroke="#374151" stroke-width="4.5" stroke-dasharray="7 3" opacity="0.5" />
         <ellipse cx="44" cy="26" rx="38" ry="12" fill="rgba(15,23,42,0.15)" />
         <rect x="20" y="2" width="52" height="30" rx="5" fill="#2E7D4F" stroke="#1B5233" stroke-width="2" />
         <line x1="28" y1="8" x2="64" y2="8" stroke="#409B66" stroke-width="2" />
@@ -1505,7 +1668,7 @@ const SVGScenes = {
         <circle cx="76" cy="24" r="2.5" fill="#9CA3AF" />
         <line x1="69" y1="17" x2="83" y2="31" stroke="#F87171" stroke-width="2" />
         <rect x="-2" y="10" width="14" height="12" rx="2" fill="#D4A373" stroke="#9C6644" transform="rotate(-14 5 16)" />
-        <text x="44" y="60" text-anchor="middle" font-size="10" fill="#36404D" font-weight="700">Kliko &amp; laadstrook</text>
+        <text x="44" y="64" text-anchor="middle" font-size="10" fill="#36404D" font-weight="700">Kliko &amp; bandenspoor</text>
       </g>
     `);
 
@@ -1538,8 +1701,10 @@ const SVGScenes = {
       </g>
     `;
 
+    const witnessLabel = isEvening ? 'Getuige Verhoeven' : (isMorning ? 'Bloemenkoopman' : 'Getuige Özdemir');
+
     return `
-      <svg viewBox="0 0 600 360" role="img" aria-label="Gedetailleerde plattegrond Zonplein met vijf aanklikbare observatiepunten">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Gedetailleerde plattegrond Zonplein met zes aanklikbare observatiepunten en zichtlijn">
         <defs>
           <pattern id="klinkersV2" width="20" height="12" patternUnits="userSpaceOnUse">
             <rect width="20" height="12" fill="${paving}" />
@@ -1565,6 +1730,9 @@ const SVGScenes = {
         <rect x="344" y="24" width="66" height="30" rx="3" fill="#CFE3D8" stroke="#5A8B73" />
         <rect x="420" y="24" width="66" height="30" rx="3" fill="#CFE3D8" stroke="#5A8B73" />
         <text x="534" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#36404D">Buurthuis</text>
+
+        ${sightlineSvg}
+
         <ellipse cx="294" cy="176" rx="52" ry="12" fill="rgba(15,23,42,0.12)" />
         <rect x="242" y="114" width="104" height="64" rx="14" fill="#9BC4A6" stroke="#4D805E" stroke-width="2" />
         <circle cx="272" cy="142" r="22" fill="#5D926E" />
@@ -1577,27 +1745,40 @@ const SVGScenes = {
           <circle cx="0" cy="0" r="9.5" fill="#F3D3BC" stroke="#5C3D24" stroke-width="1.5" />
           <text x="0" y="28" text-anchor="middle" font-size="10" fill="#36404D" font-weight="700">${isEvening ? 'Melder bij portiek' : (isMorning ? 'Melder (bewoner)' : 'Winkelier Koster')}</text>
         </g>
-        <g transform="translate(310, 286)">
+        <g transform="translate(274, 294)">
           <g transform="translate(-16, 0)"><ellipse cx="0" cy="6" rx="11" ry="6" fill="#64748B" /><circle cx="0" cy="0" r="7.5" fill="#E8C2A6" /></g>
           <g transform="translate(16, 4)"><ellipse cx="0" cy="6" rx="11" ry="6" fill="#475569" /><circle cx="0" cy="0" r="7.5" fill="#F3D3BC" /></g>
-          <text x="0" y="28" text-anchor="middle" font-size="10" fill="#36404D" font-weight="700">Passanten &amp; doorgang</text>
+          <text x="0" y="27" text-anchor="middle" font-size="9.5" fill="#36404D" font-weight="700">Passanten &amp; doorgang</text>
         </g>
-        <g transform="translate(534, 304)">
+        <!-- Tweede getuige (h6) met deels strijdige verklaring -->
+        <g transform="translate(432, 296)">
+          <ellipse cx="0" cy="8" rx="14" ry="7" fill="#3B6E5C" />
+          <circle cx="0" cy="0" r="9.5" fill="#E8C2A6" stroke="#1E3A5F" stroke-width="1.5" />
+          <text x="0" y="27" text-anchor="middle" font-size="9.5" fill="#1B4970" font-weight="800">${witnessLabel}</text>
+        </g>
+        <g transform="translate(544, 304)">
           <circle cx="0" cy="0" r="16" fill="#1B4970" stroke="#FACC15" stroke-width="3" />
           <text x="0" y="4" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">JIJ</text>
         </g>
         ${variantObjects}
-        ${hotspot('h1', isMorning ? 158 : 142, isMorning ? 236 : 232, '1', isEvening ? 'Omgevallen fiets inspecteren' : (isMorning ? 'Marktcontainer en karton inspecteren' : 'Omgevallen kliko en bandensporen inspecteren'))}
+        ${hotspot('h1', isMorning ? 158 : 142, isMorning ? 236 : 232, '1', isEvening ? 'Omgevallen fiets en sporen inspecteren' : (isMorning ? 'Marktcontainer en karton inspecteren' : 'Omgevallen kliko en bandensporen inspecteren'))}
         ${hotspot('h2', 418, 124, '2', isMorning ? 'Kraamhouder en bezorger bekijken' : 'Bankje en blikjes inspecteren')}
-        ${hotspot('h3', isEvening ? 116 : 532, isEvening ? 142 : 196, '3', isEvening ? 'Defecte lantaarnpaal inspecteren' : (isMorning ? 'Marktvergunning en wind checken' : 'Bluetooth-speaker en geluid inspecteren'))}
+        ${hotspot('h3', isEvening ? 116 : 532, isEvening ? 142 : 196, '3', isEvening ? 'Defecte lantaarnpaal inspecteren' : (isMorning ? 'Wind en losstrook bekijken' : 'Bluetooth-speaker en geluid inspecteren'))}
         ${hotspot('h4', 216, 102, '4', isEvening ? 'Melder bij portiek spreken' : (isMorning ? 'Melder bij woning spreken' : 'Winkelier Koster spreken'))}
-        ${hotspot('h5', 310, 260, '5', 'Doorgang en passanten inspecteren')}
+        ${hotspot('h5', 274, 264, '5', 'Doorgang en passanten inspecteren')}
+        ${hotspot('h6', 474, 286, '6', `${witnessLabel} spreken (tweede verklaring)`)}
       </svg>`;
   },
 
   zonpleinZoomDetail(variantIdx, hsId) {
     const isEv = variantIdx === 1;
     const isMo = variantIdx === 2;
+    if (hsId === 'h6') {
+      const line1 = isEv ? '“Lamp flikkerde' : (isMo ? '“Container hoort' : '“Witte bus reed');
+      const line2 = isEv ? 'om 17:00 uur al!”' : (isMo ? 'bij vak 4 — wind!”' : 'net achteruit!”');
+      const cap = isEv ? '2e getuige: Dhr. Verhoeven' : (isMo ? '2e getuige: Bloemenkoopman' : '2e getuige: Mevr. Özdemir');
+      return `<svg viewBox="0 0 140 100"><rect width="140" height="100" fill="#ECF4FB"/><circle cx="34" cy="44" r="15" fill="#E8C2A6" stroke="#1B4970" stroke-width="2"/><path d="M18 82 Q18 62 34 62 Q50 62 50 82 Z" fill="#3B6E5C"/><rect x="56" y="16" width="76" height="40" rx="7" fill="#FFFFFF" stroke="#1B4970" stroke-width="1.5"/><text x="94" y="34" text-anchor="middle" font-size="8" font-weight="700" fill="#1B4970">${line1}</text><text x="94" y="46" text-anchor="middle" font-size="8" font-weight="700" fill="#1B4970">${line2}</text><text x="70" y="93" text-anchor="middle" font-size="8.5" font-weight="700" fill="#36404D">${cap}</text></svg>`;
+    }
     if (isMo) {
       if (hsId === 'h1') return `<svg viewBox="0 0 140 100"><rect width="140" height="100" fill="#E5EDF7"/><rect x="14" y="16" width="84" height="44" rx="5" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2"/><rect x="22" y="26" width="68" height="18" rx="2" fill="#DBEAFE"/><text x="56" y="38" text-anchor="middle" font-size="8" font-weight="800" fill="#1E3A8A">STICKER OK</text><rect x="104" y="40" width="22" height="18" rx="2" fill="#D4A373" stroke="#9C6644"/><text x="70" y="90" text-anchor="middle" font-size="8.5" font-weight="700" fill="#36404D">Legale container + los karton</text></svg>`;
       if (hsId === 'h2') return `<svg viewBox="0 0 140 100"><rect width="140" height="100" fill="#FFF7ED"/><rect x="18" y="18" width="104" height="24" rx="4" fill="#C2592B"/><text x="70" y="34" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">MARKTOPBOUW</text><text x="70" y="64" text-anchor="middle" font-size="8.5" fill="#36404D">Bezorger pakt weggewaaide</text><text x="70" y="78" text-anchor="middle" font-size="8.5" font-weight="700" fill="#165B3A">dozen al bij elkaar</text></svg>`;
@@ -1623,21 +1804,40 @@ const SVGScenes = {
     return `<svg viewBox="0 0 140 100"><rect width="140" height="100" fill="#EBF7F0" /><rect x="14" y="24" width="112" height="44" rx="6" fill="#DCE4EE" stroke="#94A3B8" /><path d="M26 46 H112" stroke="#165B3A" stroke-width="3" stroke-dasharray="6 4" /><polygon points="112,41 122,46 112,51" fill="#165B3A" /><text x="70" y="92" text-anchor="middle" font-size="9" font-weight="700" fill="#165B3A">Trottoir vrij begaanbaar</text></svg>`;
   },
 
-  // Oefening 2: Plein-zichtkegel + dynamische spraakballon bij gespreksreparatie (3 varianten!)
-  aansprekenScene(variantIdx, selectedPos, moodA, moodB, stage, quietSpeaker, bubble) {
+  // Oefening 2: Plein-zichtkegel + live doorgang + dynamische omstanders + zichtbare positiewissel & spraakballon (3 varianten!)
+  aansprekenScene(variantIdx, selectedPos, moodA, moodB, stage, quietSpeaker, bubble, extra = {}) {
     const labelA = variantIdx === 1 ? 'Dhr. El Amrani' : (variantIdx === 2 ? 'Mevr. Hendriks' : 'Mevr. Bakker');
     const labelB = variantIdx === 1 ? 'Spelende jeugd' : (variantIdx === 2 ? 'Hondenbezitter' : 'Jongeren bij bankje');
 
+    const distM = typeof extra.distM === 'number' ? extra.distM : 2.2;
+    const distOffsetY = Math.round((distM - 2.2) * 26); // kleiner = dichter bij partijen, groter = verder weg
     const positions = [
       { id: 'pos1', x: 266, y: 156, tag: 'A', label: 'Positie A: bij de steeg tussen beiden' },
       { id: 'pos2', x: 162, y: 196, tag: 'B', label: 'Positie B: vlak bij entree naast melder' },
-      { id: 'pos3', x: 268, y: 248, tag: 'C', label: 'Positie C: op het open plein ervoor' },
-      { id: 'pos4', x: 494, y: 292, tag: 'D', label: 'Positie D: aan de overzijde bij passanten' }
+      { id: 'pos3', x: 268, y: Math.max(214, Math.min(276, 246 + distOffsetY)), tag: 'C', label: 'Positie C: op het open plein ervoor' },
+      { id: 'pos4', x: 494, y: 274, tag: 'D', label: 'Positie D: aan de overzijde bij passanten' }
     ];
 
     const facePath = (mood) => mood >= 65 ? 'M -5 4 Q 0 9 5 4' : (mood <= 35 ? 'M -5 7 Q 0 2 5 7' : 'M -5 5 L 5 5');
     const coatA = variantIdx === 1 ? '#3B6E5C' : (variantIdx === 2 ? '#5B4B7A' : '#7E5742');
     const activePos = positions.find(p => p.id === selectedPos) || (stage !== 'position' ? positions[2] : null);
+    const prevPos = extra.prevPos ? positions.find(p => p.id === extra.prevPos) : null;
+
+    // Doorgang & omstanders reageren zichtbaar op positie, afstand én aanspreektoon!
+    const lowMood = Math.min(moodA, moodB) <= 38;
+    const highMood = Math.min(moodA, moodB) >= 65;
+    const isBlockedPos = activePos && activePos.id === 'pos1';
+    const isTooClose = distM < 1.7;
+    const passageNarrow = isBlockedPos || isTooClose || lowMood || (activePos && activePos.id === 'pos4');
+    const passageColor = isBlockedPos ? '#9B2226' : (passageNarrow ? '#B45309' : '#165B3A');
+    const passageBg = isBlockedPos ? 'rgba(185,28,28,0.12)' : (passageNarrow ? 'rgba(180,83,9,0.12)' : 'rgba(22,91,58,0.11)');
+    const passageText = isBlockedPos ? '⚠ Doorgang & zicht geblokkeerd' : (passageNarrow ? '⚠ Doorgang versmald (omstanders blijven staan)' : '✓ Vrije doorgang over het plein');
+
+    // Omstanders schuiven zichtbaar dichterbij bij onhandige positie, kleine afstand of harde toon
+    const byX = isBlockedPos ? 168 : (lowMood || isTooClose ? 132 : (highMood ? 56 : 82));
+    const byY = isBlockedPos ? 264 : (lowMood || isTooClose ? 270 : 284);
+    const byRing = isBlockedPos ? '#9B2226' : (lowMood || isTooClose ? '#B45309' : (highMood ? '#165B3A' : '#64748B'));
+    const byLabel = isBlockedPos ? 'Omstanders (dichtbij!)' : (lowMood || isTooClose ? 'Omstanders kijken gespannen' : (highMood ? 'Omstanders rustig door' : 'Passanten op afstand'));
 
     let coneSvg = '';
     if (activePos) {
@@ -1647,7 +1847,9 @@ const SVGScenes = {
           <text x="266" y="102" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991B1B">Blinde hoek!</text>
         `;
       } else if (activePos.id === 'pos3') {
-        coneSvg = `<polygon points="268,248 92,132 268,78 446,132" fill="rgba(22,91,58,0.13)" stroke="#165B3A" stroke-width="1.5" stroke-dasharray="5 4" />`;
+        const coneCol = isTooClose ? 'rgba(180,83,9,0.14)' : 'rgba(22,91,58,0.13)';
+        const coneStroke = isTooClose ? '#B45309' : '#165B3A';
+        coneSvg = `<polygon points="${activePos.x},${activePos.y} 92,132 268,78 446,132" fill="${coneCol}" stroke="${coneStroke}" stroke-width="1.5" stroke-dasharray="5 4" />`;
       } else {
         coneSvg = `
           <line x1="${activePos.x}" y1="${activePos.y}" x2="104" y2="152" stroke="#8A5200" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.7" />
@@ -1655,6 +1857,13 @@ const SVGScenes = {
         `;
       }
     }
+
+    // Zichtbare positiewissel-lijn wanneer de student van positie wisselt
+    const shiftTrail = (prevPos && activePos && prevPos.id !== activePos.id) ? `
+      <g opacity="0.85">
+        <line x1="${prevPos.x}" y1="${prevPos.y}" x2="${activePos.x}" y2="${activePos.y}" stroke="#1B4970" stroke-width="2.4" stroke-dasharray="4 4" />
+        <circle cx="${prevPos.x}" cy="${prevPos.y}" r="5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.5" />
+      </g>` : '';
 
     let bubbleSvg = '';
     if (bubble) {
@@ -1667,14 +1876,14 @@ const SVGScenes = {
     }
 
     return `
-      <svg viewBox="0 0 560 340" role="img" aria-label="Pleinopstelling met beide partijen, zichtkegel en kiesbare benaderposities">
+      <svg viewBox="0 0 560 356" role="img" aria-label="Pleinopstelling met beide partijen, zichtkegel, doorgang en omstanders">
         <defs>
           <pattern id="klinkers2v2" width="18" height="10" patternUnits="userSpaceOnUse">
             <rect width="18" height="10" fill="#E6EAEF" />
             <path d="M0 5 H18 M9 0 V5 M0 5 V10" stroke="#D5DCE5" stroke-width="0.6" fill="none" />
           </pattern>
         </defs>
-        <rect width="560" height="340" fill="url(#klinkers2v2)" />
+        <rect width="560" height="356" fill="url(#klinkers2v2)" />
         <rect x="14" y="10" width="214" height="66" rx="6" fill="#FFFFFF" stroke="#8E9BAE" stroke-width="1.5" />
         <rect x="26" y="20" width="54" height="24" rx="2" fill="${variantIdx === 2 ? '#CBE5D4' : '#C9DFEE'}" stroke="#7E9EB8" />
         <rect x="90" y="20" width="32" height="46" rx="2" fill="#DCE8F2" stroke="#7E9EB8" />
@@ -1686,7 +1895,13 @@ const SVGScenes = {
         <rect x="320" y="22" width="70" height="24" rx="2" fill="#CFE3D8" stroke="#5A8B73" />
         <text x="466" y="47" text-anchor="middle" font-size="10.5" font-weight="800" fill="#36404D">${variantIdx === 2 ? 'Grasrand &amp; pad' : 'Buurthuis'}</text>
 
+        <!-- Zichtbare doorgangsstrook onderaan plein -->
+        <rect x="14" y="314" width="532" height="32" rx="6" fill="${passageBg}" stroke="${passageColor}" stroke-width="1.4" stroke-dasharray="${passageNarrow ? '5 3' : 'none'}" />
+        <path d="M32 330 H122" stroke="${passageColor}" stroke-width="2.2" stroke-dasharray="6 4" />
+        <text x="298" y="334" text-anchor="middle" font-size="10.5" font-weight="800" fill="${passageColor}">${passageText}</text>
+
         ${coneSvg}
+        ${shiftTrail}
 
         <g transform="translate(100, 146)">
           <ellipse cx="0" cy="40" rx="26" ry="7" fill="rgba(15,23,42,0.12)" />
@@ -1706,7 +1921,6 @@ const SVGScenes = {
             <circle cx="-4.5" cy="-12" r="1.8" fill="#1E293B" />
             <circle cx="4.5" cy="-12" r="1.8" fill="#1E293B" />
             <path d="${facePath(moodB)}" transform="translate(0,-10)" fill="none" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Hondje (aangelijnd als opgelost) -->
             <ellipse cx="38" cy="30" rx="14" ry="8" fill="#A16207" />
             <circle cx="50" cy="24" r="6" fill="#A16207" />
             ${quietSpeaker ? `<line x1="18" y1="22" x2="46" y2="24" stroke="#165B3A" stroke-width="2" />` : ''}
@@ -1723,9 +1937,11 @@ const SVGScenes = {
           </g>
         `}
 
-        <g transform="translate(72, 294)">
-          <circle cx="0" cy="0" r="8" fill="#94A3B8" /><circle cx="20" cy="3" r="8" fill="#64748B" />
-          <text x="10" y="23" text-anchor="middle" font-size="9.5" fill="#5A6577" font-weight="600">Passanten</text>
+        <!-- Dynamische omstanders die reageren op positie, afstand en toon -->
+        <g class="svg-move" transform="translate(${byX}, ${byY})">
+          <circle cx="0" cy="0" r="9" fill="#E2E8F0" stroke="${byRing}" stroke-width="2" />
+          <circle cx="22" cy="3" r="9" fill="#CBD5E1" stroke="${byRing}" stroke-width="2" />
+          <text x="11" y="23" text-anchor="middle" font-size="9" fill="${byRing}" font-weight="700">${byLabel}</text>
         </g>
 
         ${stage === 'position' ? positions.map(p => {
@@ -1737,39 +1953,48 @@ const SVGScenes = {
               <text x="${p.x}" y="${p.y + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">${p.tag}</text>
             </g>`;
         }).join('') : `
-          <g class="svg-move" transform="translate(268, 248)">
+          <g class="svg-move" transform="translate(${activePos ? activePos.x : 268}, ${activePos ? activePos.y : 246})">
             <ellipse cx="0" cy="24" rx="20" ry="6" fill="rgba(15,23,42,0.16)" />
             <circle cx="0" cy="0" r="19" fill="#1B4970" stroke="#FACC15" stroke-width="3" />
             <text x="0" y="4" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">JIJ</text>
-            <text x="0" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#165B3A">Open positie</text>
+            <text x="0" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isTooClose ? '#B45309' : '#165B3A'}">${distM.toFixed(1).replace('.', ',')} m</text>
           </g>
         `}
         ${bubbleSvg}
       </svg>`;
   },
 
-  // Oefening 3: Straatscène (veilige zone pas zichtbaar bij showSafeZone=true — geen verklapper vooraf! + spraakballon bij herstel)
-  deescalatieScene(variantIdx, distanceM, tension, blocked, portoTx, showSafeZone, bubbleText) {
-    const clamped = Math.max(0.8, Math.min(4.0, distanceM));
-    const officerX = Math.round(156 + clamped * 80);
+  // Oefening 3: Straatscène — exacte afstand vóór gesprek (citizenStepM=0), echte stap burger tijdens gesprek & consistente veilige zone (1,7–3,1 m)
+  deescalatieScene(variantIdx, distanceM, tension, blocked, portoTx, showSafeZone, bubbleText, citizenStepM = 0) {
+    const clamped = Math.max(0.8, Math.min(4.0, Math.round(distanceM * 10) / 10));
+    const stepM = Math.max(0, Math.min(0.6, Math.round((citizenStepM || 0) * 10) / 10));
+    const personStepPx = Math.round(stepM * 80);
+    const personX = 156 + personStepPx;
+    const officerX = Math.max(personX + 56, Math.min(476, Math.round(156 + clamped * 80)));
+    const actualDistM = Math.max(0.7, Math.round((clamped - stepM) * 10) / 10);
     const personLabel = variantIdx === 1 ? 'Besteller Van Dijk' : (variantIdx === 2 ? 'Bezoeker Krol' : 'Bewoner De Vries');
 
-    const safeStart = Math.round(156 + 1.8 * 80);
-    const safeEnd = Math.round(156 + 2.6 * 80);
-    const inSafeZone = clamped >= 1.7 && clamped <= 3.1;
+    const safeStart = Math.round(156 + 1.7 * 80);
+    const safeEnd = Math.round(156 + 3.1 * 80);
+    const inSafeZone = actualDistM >= 1.7 && actualDistM <= 3.1;
 
-    const tColor = tension >= 70 ? '#9B2226' : (tension >= 45 ? '#B45309' : '#165B3A');
-    const mouth = tension >= 70 ? 'M -6 8 Q 0 1 6 8' : (tension >= 45 ? 'M -5 6 L 5 6' : 'M -5 4 Q 0 9 5 4');
-    const browY = tension >= 70 ? -8 : -10;
-    const armY = tension >= 70 ? -8 : (tension >= 45 ? 18 : 42);
-    const bystanderX = tension >= 70 ? 452 : 494;
+    const tColor = tension >= 75 ? '#9B2226' : (tension >= 52 ? '#B45309' : '#165B3A');
+    const mouth = tension >= 75 ? 'M -7 9 Q 0 0 7 9' : (tension >= 52 ? 'M -5 6 L 5 6' : 'M -5 4 Q 0 9 5 4');
+    const browY = tension >= 75 ? -9 : -10;
+    const leanDeg = stepM > 0 || tension >= 80 ? 7 : (tension >= 60 ? 3 : 0);
+    const rightArmEnd = stepM > 0 || tension >= 80 ? [40, -14] : (tension >= 58 ? [38, 6] : [26, 46]);
+    const leftArmEnd = stepM > 0 || tension >= 80 ? [-34, -4] : (tension >= 58 ? [-26, 36] : [-24, 52]);
+    const postureTag = stepM > 0
+      ? `Houding: stapt ${stepM.toFixed(1).replace('.', ',')} m vooruit, gebaart fel`
+      : (tension >= 75 ? 'Houding: gespannen, wijst met arm' : (tension <= 45 ? 'Houding: ontspannen, luistert' : 'Houding: afwachtend, rustiger'));
+    const bystanderX = stepM > 0 || tension >= 78 ? 448 : (tension >= 58 ? 468 : 496);
 
-    const personLabelX = clamped < 1.5 ? 132 : 156;
-    const officerLabelX = clamped < 1.5 ? officerX + 22 : officerX;
-    const midX = Math.round((156 + officerX) / 2);
+    const personLabelX = actualDistM < 1.5 ? personX - 22 : personX;
+    const officerLabelX = actualDistM < 1.5 ? officerX + 22 : officerX;
+    const midX = Math.round((personX + officerX) / 2);
 
     return `
-      <svg viewBox="0 0 560 308" role="img" aria-label="Straatscène met ${personLabel}, handhaver op ${clamped.toFixed(1)} meter en omstanders">
+      <svg viewBox="0 0 560 316" role="img" aria-label="Straatscène met ${personLabel} (${postureTag}), handhaver op ${actualDistM.toFixed(1)} meter en omstanders">
         <defs>
           <linearGradient id="stSky2" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#DCE8F4" />
@@ -1782,7 +2007,7 @@ const SVGScenes = {
           </linearGradient>
         </defs>
         <rect width="560" height="184" fill="url(#stSky2)" />
-        <rect y="184" width="560" height="124" fill="#DCE2EA" />
+        <rect y="184" width="560" height="132" fill="#DCE2EA" />
         <line x1="0" y1="184" x2="560" y2="184" stroke="#9AA7B8" stroke-width="2" />
         <rect x="16" y="28" width="184" height="156" fill="#F8FAFC" stroke="#B4BFCF" stroke-width="1.5" />
         <rect x="34" y="48" width="48" height="48" rx="2" fill="#C9DFEE" stroke="#7E9EB8" />
@@ -1792,7 +2017,7 @@ const SVGScenes = {
 
         ${showSafeZone ? `
           <rect x="${safeStart}" y="186" width="${safeEnd - safeStart}" height="22" rx="4" fill="${inSafeZone ? 'rgba(22,91,58,0.16)' : 'rgba(27,73,112,0.09)'}" stroke="${inSafeZone ? '#165B3A' : '#94A3B8'}" stroke-dasharray="4 3" />
-          <text x="${Math.round((safeStart + safeEnd) / 2)}" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="${inSafeZone ? '#165B3A' : '#475569'}">Veilige zone (1,8–2,6 m)</text>
+          <text x="${Math.round((safeStart + safeEnd) / 2)}" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="${inSafeZone ? '#165B3A' : '#475569'}">Veilige zone (1,7–3,1 m)</text>
         ` : ''}
 
         ${variantIdx === 1 ? `
@@ -1820,20 +2045,25 @@ const SVGScenes = {
           </g>
         `)}
 
-        <g transform="translate(156, 122)">
+        <!-- Burger met zichtbare spanningshouding en vooruit-/achteruitstappen -->
+        <g class="svg-move" transform="translate(${personX}, 122)">
           <ellipse cx="0" cy="84" rx="22" ry="6" fill="rgba(15,23,42,0.14)" />
-          <path d="M-19 26 Q-19 16 0 16 Q19 16 19 26 L21 82 L-21 82 Z" fill="${variantIdx === 2 ? '#5B4B7A' : '#7C5A43'}" />
-          <line x1="15" y1="30" x2="38" y2="${armY}" stroke="${variantIdx === 2 ? '#5B4B7A' : '#7C5A43'}" stroke-width="7.5" stroke-linecap="round" />
-          <circle cx="0" cy="-2" r="19" fill="#FDE4D0" stroke="${tColor}" stroke-width="3" />
-          <path d="M-19 -6 Q-14 -24 2 -23 Q18 -22 19 -6 Q8 -14 -6 -14 Z" fill="#4A3222" />
-          <line x1="-9" y1="${browY}" x2="-3" y2="${tension >= 70 ? -6 : -10}" stroke="#36404D" stroke-width="1.8" />
-          <line x1="9" y1="${browY}" x2="3" y2="${tension >= 70 ? -6 : -10}" stroke="#36404D" stroke-width="1.8" />
-          <circle cx="-5.5" cy="-3" r="2" fill="#1E293B" />
-          <circle cx="5.5" cy="-3" r="2" fill="#1E293B" />
-          <path d="${mouth}" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
+          <g transform="rotate(${leanDeg}, 0, 72)">
+            <path d="M-19 26 Q-19 16 0 16 Q19 16 19 26 L21 82 L-21 82 Z" fill="${variantIdx === 2 ? '#5B4B7A' : '#7C5A43'}" />
+            <line x1="-15" y1="30" x2="${leftArmEnd[0]}" y2="${leftArmEnd[1]}" stroke="${variantIdx === 2 ? '#5B4B7A' : '#7C5A43'}" stroke-width="7" stroke-linecap="round" />
+            <line x1="15" y1="30" x2="${rightArmEnd[0]}" y2="${rightArmEnd[1]}" stroke="${variantIdx === 2 ? '#5B4B7A' : '#7C5A43'}" stroke-width="7.5" stroke-linecap="round" />
+            <circle cx="0" cy="-2" r="19" fill="#FDE4D0" stroke="${tColor}" stroke-width="3" />
+            <path d="M-19 -6 Q-14 -24 2 -23 Q18 -22 19 -6 Q8 -14 -6 -14 Z" fill="#4A3222" />
+            <line x1="-9" y1="${browY}" x2="-3" y2="${tension >= 70 ? -5 : -10}" stroke="#36404D" stroke-width="1.8" />
+            <line x1="9" y1="${browY}" x2="3" y2="${tension >= 70 ? -5 : -10}" stroke="#36404D" stroke-width="1.8" />
+            <circle cx="-5.5" cy="-3" r="2" fill="#1E293B" />
+            <circle cx="5.5" cy="-3" r="2" fill="#1E293B" />
+            <path d="${mouth}" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
+          </g>
         </g>
         <text data-svg-label="person" x="${personLabelX}" y="226" text-anchor="middle" font-size="11" font-weight="800" fill="#36404D">${personLabel}</text>
 
+        <!-- Handhaver (jij) met open/kalme houding -->
         <g class="svg-move" transform="translate(${officerX}, 122)">
           <ellipse cx="0" cy="84" rx="22" ry="6" fill="rgba(15,23,42,0.16)" />
           <path d="M-19 26 Q-19 16 0 16 Q19 16 19 26 L21 82 L-21 82 Z" fill="#1B3A5C" />
@@ -1841,7 +2071,7 @@ const SVGScenes = {
           <rect x="-20" y="53" width="40" height="5" fill="#FACC15" />
           <rect x="6" y="21" width="9" height="14" rx="2" fill="#0F172A" />
           <circle cx="10.5" cy="24.5" r="2.2" fill="${portoTx ? '#F59E0B' : '#22C55E'}" class="${portoTx ? 'pulse-ring' : ''}" />
-          <line x1="-17" y1="34" x2="-31" y2="50" stroke="#1B3A5C" stroke-width="6.5" stroke-linecap="round" />
+          <line x1="-17" y1="34" x2="${blocked ? -34 : -30}" y2="${blocked ? 24 : 46}" stroke="#1B3A5C" stroke-width="6.5" stroke-linecap="round" />
           <circle cx="0" cy="-2" r="19" fill="#F3D3BC" stroke="#1B4970" stroke-width="2.5" />
           <path d="M-19 -6 Q-14 -24 2 -23 Q18 -22 19 -6 Q8 -13 -6 -13 Z" fill="#334155" />
           <circle cx="-5" cy="-3" r="1.9" fill="#1E293B" />
@@ -1850,23 +2080,25 @@ const SVGScenes = {
         </g>
         <text data-svg-label="officer" x="${officerLabelX}" y="226" text-anchor="middle" font-size="11" font-weight="800" fill="#1B4970">Handhaver (jij)</text>
 
-        <line x1="156" y1="266" x2="${officerX}" y2="266" stroke="${blocked ? '#9B2226' : '#1B4970'}" stroke-width="2.5" stroke-dasharray="5 3" />
-        <line x1="156" y1="258" x2="156" y2="274" stroke="${blocked ? '#9B2226' : '#1B4970'}" stroke-width="2" />
-        <line x1="${officerX}" y1="258" x2="${officerX}" y2="274" stroke="${blocked ? '#9B2226' : '#1B4970'}" stroke-width="2" />
-        <rect x="${midX - 38}" y="254" width="76" height="24" rx="12" fill="#FFFFFF" stroke="${blocked ? '#9B2226' : '#1B4970'}" stroke-width="1.8" />
-        <text data-svg-label="dist" x="${midX}" y="270" text-anchor="middle" font-size="11.5" font-weight="800" fill="${blocked ? '#9B2226' : '#1B4970'}">${clamped.toFixed(1).replace('.', ',')} m</text>
+        <!-- Live gemeten afstand tussen burger en handhaver -->
+        <line x1="${personX}" y1="264" x2="${officerX}" y2="264" stroke="${blocked || actualDistM < 1.7 ? '#9B2226' : '#1B4970'}" stroke-width="2.5" stroke-dasharray="5 3" />
+        <line x1="${personX}" y1="256" x2="${personX}" y2="272" stroke="${blocked || actualDistM < 1.7 ? '#9B2226' : '#1B4970'}" stroke-width="2" />
+        <line x1="${officerX}" y1="256" x2="${officerX}" y2="272" stroke="${blocked || actualDistM < 1.7 ? '#9B2226' : '#1B4970'}" stroke-width="2" />
+        <rect x="${midX - 38}" y="252" width="76" height="24" rx="12" fill="#FFFFFF" stroke="${blocked || actualDistM < 1.7 ? '#9B2226' : '#1B4970'}" stroke-width="1.8" />
+        <text data-svg-label="dist" x="${midX}" y="268" text-anchor="middle" font-size="11.5" font-weight="800" fill="${blocked || actualDistM < 1.7 ? '#9B2226' : '#1B4970'}">${actualDistM.toFixed(1).replace('.', ',')} m</text>
+        <text x="280" y="298" text-anchor="middle" font-size="10" font-weight="700" fill="${tColor}">${postureTag}</text>
 
         <g class="svg-move" transform="translate(${bystanderX}, 136)">
           <rect x="-12" y="18" width="24" height="48" rx="7" fill="#64748B" />
-          <circle cx="0" cy="0" r="13" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" />
+          <circle cx="0" cy="0" r="13" fill="#E2E8F0" stroke="${tColor}" stroke-width="1.8" />
           <rect x="20" y="22" width="22" height="44" rx="7" fill="#94A3B8" />
-          <circle cx="31" cy="6" r="12" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" />
+          <circle cx="31" cy="6" r="12" fill="#E2E8F0" stroke="${tColor}" stroke-width="1.5" />
           <text x="15" y="88" text-anchor="middle" font-size="9.5" fill="#475569" font-weight="700">Omstanders</text>
         </g>
 
         ${bubbleText && !blocked ? `
-          <rect x="172" y="14" width="268" height="36" rx="8" fill="#FFF5E5" stroke="#B45309" stroke-width="1.8" />
-          <text x="306" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7D4400">“${bubbleText}”</text>
+          <rect x="172" y="14" width="278" height="36" rx="8" fill="#FFF5E5" stroke="#B45309" stroke-width="1.8" />
+          <text x="311" y="36" text-anchor="middle" font-size="10.2" font-weight="700" fill="#7D4400">“${bubbleText}”</text>
         ` : ''}
 
         ${blocked ? `
@@ -2063,7 +2295,7 @@ const SVGScenes = {
 };
 
     
-/* ===== OEFENING 4: FEITELIJK RAPPORTEREN – MARKEERSTIFT, 7-W-STEMPELKAART & DUAL PREVIEW (B1-K1-W5, p. 12-13) ===== */
+/* ===== OEFENING 4: BEDIENBAAR DIENSTVERSLAG (TIJDLIJN, BEWIJSKAARTJES, BRONVERMELDING & OVERDRACHTSGEVOLG) (B1-K1-W5, p. 12-13) ===== */
 const Game4 = {
   id: 'oef4',
   title: '4. Feitelijk rapporteren & 7-W-mutatie',
@@ -2072,29 +2304,33 @@ const Game4 = {
   variants: [
     {
       name: 'Dienst A: Overdracht Zonplein (middagronde)',
-      brief: 'Je rondt de middagronde op het Zonplein af op je dienstrapportage-werkplek. In het concept staat nog een aanname uit scène 1. Markeer eerst zelf alle onfeitelijke zinnen met de markeerstift, vervang ze met concrete waarnemingen, vul het 7-W-klembord in en controleer live beide uitgaande berichten.',
+      brief: 'Werk het concept-dienstverslag van de middagronde op het Zonplein bij op je tijdlijn-werkplek. Verbeter onterechte aannames/etiketten, voeg het ontbrekende spoor- en getuigenfeit met bronvermelding in en controleer daarna de 7 W’s en beide uitgaande overdrachten.',
       scene1Facts: [
-        'Tijd & plek: dinsdag 14:20 uur, Zonplein bij laadstrook en houten bankje.',
-        'Kliko: groene kliko lag om, linkerwiel afgebroken, verse bandensporen op stoeprand.',
-        'Bankje: drie jongeren, twee geopende blikjes energiedrank (geen alcohol waargenomen), draagbare speaker hoorbaar tot winkeldeur Bakkerij Koster.',
-        'Melder: winkelier Dhr. Koster verklaarde niet gezien te hebben wie de kliko omgooide.',
-        'Afhandeling: melding kapotte kliko bij wijkbeheer; neutraal gesprek bij bankje — muziek zachter gezet.'
+        '14:20 · Melder Dhr. Koster verklaarde overlast en omgevallen kliko, maar zag door de plantenbak niet wie de kliko raakte.',
+        '14:24 · Eigen spooronderzoek: groene kliko lag om, linkerwiel defect, verse dubbele bandensporen op stoeprand.',
+        '14:25 · 2e getuige Mevr. Özdemir verklaarde 5 min eerder een witte bestelbus achteruit langs de laadstrook te hebben zien steken.',
+        '14:27 · Bankje: drie jongeren met twee geopende blikjes energiedrank (geen alcohol), speaker hoorbaar tot winkeldeur.',
+        '14:35 · Afhandeling: defecte kliko gemeld bij wijkbeheer; neutraal gesprek bij bankje — muziek zachter gezet.'
       ],
       segments: [
-        { id: 's1', isIssue: false, text: 'Op dinsdag om 14:20 uur tijdens surveillance op het Zonplein aangesproken door winkelier Dhr. Koster.' },
+        { id: 's1', time: '14:20', isIssue: false, source: 'Bron: Melder (Dhr. Koster)', fixedSource: 'Bron: Melder (Dhr. Koster)', text: 'Tijdens surveillance op het Zonplein aangesproken door winkelier Dhr. Koster over geluid bij het bankje en een omgevallen kliko.' },
         {
-          id: 's2', isIssue: true, tag: 'Aanname uit scène 1',
+          id: 's2', time: '14:24', isIssue: true, tag: 'Aanname uit scène 1',
+          source: 'Bron: Aanname (herstel nodig)', fixedSource: 'Bron: Eigen waarneming',
+          skipConsequence: 'Avondploeg spreekt op basis van jouw verslag ten onrechte de jongeren aan op vernieling en alcohol → onnodige escalatie en klacht bij de teamleider.',
           text: 'De jongeren hebben de groene kliko opzettelijk omgegooid en waren onder invloed van alcohol.',
           options: [
             { id: 'o1', ok: true, text: 'Langs de laadstrook lag een groene kliko met afgebroken linkerwiel en verse bandensporen. Bij het bankje stonden twee blikjes energiedrank; geen alcohol of ooggetuige waargenomen.' },
-            { id: 'o2', ok: false, text: 'Langs de laadstrook lag een groene kliko met afgebroken linkerwiel na drukte op het plein. De jongeren bij het bankje hadden het blikje vermoedelijk eerder omgestoten tijdens het rondhangen.' },
+            { id: 'o2', ok: false, text: 'Langs de laadstrook lag een groene kliko met afgebroken linkerwiel na drukte op het plein. De jongeren bij het bankje hadden de bak vermoedelijk eerder omgestoten tijdens het rondhangen.' },
             { id: 'o3', ok: false, text: 'Bij de laadstrook naast Bakkerij Koster was sprake van opzettelijke schade aan de groene kliko door het groepje; op de tafel stonden blikjes waarvan alcoholgebruik niet geheel uit te sluiten was.' }
           ],
-          hint: 'Gebruik de concrete waarnemingen uit het scène-1-logboek: gebroken wiel, bandensporen, energiedrank en geen ooggetuige.'
+          hint: 'Gebruik de concrete waarnemingen uit scène 1: gebroken wiel, bandensporen, energiedrank en geen ooggetuige.'
         },
-        { id: 's3', isIssue: false, text: 'Bij het bankje stond een draagbare speaker waarvan het geluid hoorbaar was tot aan de winkeldeur.' },
+        { id: 's3', time: '14:27', isIssue: false, source: 'Bron: Eigen waarneming', fixedSource: 'Bron: Eigen waarneming', text: 'Bij het bankje stond een draagbare speaker waarvan het geluid hoorbaar was tot aan de winkeldeur van Bakkerij Koster.' },
         {
-          id: 's4', isIssue: true, tag: 'Subjectief etiket',
+          id: 's4', time: '14:29', isIssue: true, tag: 'Subjectief etiket',
+          source: 'Bron: Waardeoordeel (herstel)', fixedSource: 'Bron: Eigen waarneming',
+          skipConsequence: 'Bij klachtafhandeling houdt het dossier geen stand omdat “erg agressief” een persoonlijk etiket is zonder beschreven gedrag.',
           text: 'Eén bewoner gedroeg zich erg agressief en was duidelijk boos omdat ze haar zin niet kreeg.',
           options: [
             { id: 'o1', ok: true, text: 'Mevr. De Vries verhefte haar stem en maakte snelle armgebaren tijdens het gesprek over bijgeplaatst grofvuil.' },
@@ -2104,7 +2340,9 @@ const Game4 = {
           hint: 'Beschrijf alleen zichtbaar en hoorbaar gedrag (stem verheffen, armgebaren), geen etiket of motief.'
         },
         {
-          id: 's5', isIssue: true, tag: 'Onvolledige afsluiting',
+          id: 's5', time: '14:35', isIssue: true, tag: 'Onvolledige afsluiting',
+          source: 'Bron: Onvolledig', fixedSource: 'Bron: Uitgevoerde actie',
+          skipConsequence: 'Avondploeg en wijkbeheer weten niet welke acties al zijn uitgezet en of de defecte kliko al is gemeld.',
           text: 'Alles is wel een beetje opgelost voor vandaag.',
           options: [
             { id: 'o1', ok: true, text: 'Defecte kliko gemeld bij wijkbeheer; na neutraal gesprek is het volume verlaagd. Aandachtspunt avondploeg: extra loopronde langs het bankje.' },
@@ -2114,12 +2352,23 @@ const Game4 = {
           hint: 'Noteer concreet welke acties zijn uitgevoerd en welk feitelijk vervolgpunt de avondploeg meeneemt.'
         }
       ],
+      missingFact: {
+        time: '14:25',
+        slotLabel: 'Ontbrekend feit invoegen (spoor & 2e getuige bij laadstrook)',
+        skipConsequence: 'Het relevante spoor van de witte bestelbus (verklaring Mevr. Özdemir + beperkte zichtlijn melder) ontbreekt in het dossier, waardoor oorzaak en schaderoute onvolledig blijven.',
+        hint: 'Kies het bewijskaartje dat de 2e getuige expliciet als verklaring (bron) noemt en aansluit bij het eigen spooronderzoek.',
+        cards: [
+          { id: 'mf1', ok: true, source: 'Bron: Verklaring 2e getuige + eigen spoor', text: 'Voorbijganger Mevr. Özdemir verklaarde vijf minuten eerder een witte bestelbus langs de laadstrook tegen de kliko te hebben zien rijden; Dhr. Koster had door de plantenbak geen direct zicht.' },
+          { id: 'mf2', ok: false, source: 'Bron: Eigen waarneming (laadstrook)', wrongTitle: 'Onjuiste bron — heroverweeg dit bewijskaartje', wrongText: 'Je was vijf minuten eerder niet bij de laadstrook. Dat een witte bestelbus de kliko raakte hoorde je van Mevr. Özdemir en telt dus niet als eigen waarneming.', text: 'Zelf gezien dat een witte bestelbus vijf minuten eerder de groene kliko langs de laadstrook omver reed terwijl winkelier Koster binnen achter de toonbank stond.' },
+          { id: 'mf3', ok: false, source: 'Bron: Aanvullende melding laadstrook', wrongTitle: 'Onbewezen aanname — heroverweeg dit bewijskaartje', wrongText: 'De tekst vult opzet en doorrijden in zonder direct bewijs. Kies een kaartje met controleerbare feiten en juiste bronvermelding.', text: 'Waarschijnlijk heeft een onbekende chauffeur van een bezorgdienst de kliko met opzet aangereden en is daarna snel doorgereden om schadevergoeding te ontlopen.' }
+        ]
+      },
       w7: [
-        { key: 'wie', label: 'Wie (betrokkenen)', ok: 'Winkelier Koster (melder), drie jongeren bij bankje en handhaver', opts: ['Winkelier Koster (melder), drie jongeren bij bankje en handhaver', 'Een onrustig groepje hangjongeren bij het bankje en boze winkelier', 'Onbekende vandalen bij de laadstrook en twee klagende voorbijgangers'] },
+        { key: 'wie', label: 'Wie (betrokkenen)', ok: 'Winkelier Koster (melder), Mevr. Özdemir (getuige), drie jongeren en handhaver', opts: ['Winkelier Koster (melder), Mevr. Özdemir (getuige), drie jongeren en handhaver', 'Een onrustig groepje hangjongeren bij het bankje en boze winkelier bij bakker', 'Onbekende vandalen bij de laadstrook en twee klagende voorbijgangers op plein'] },
         { key: 'wat', label: 'Wat (geconstateerd)', ok: 'Omgevallen kliko met defect wiel + hoorbare speaker tot winkeldeur', opts: ['Omgevallen kliko met defect wiel + hoorbare speaker tot winkeldeur', 'Opzettelijke vernieling van een kliko en alcoholgebruik bij bankje', 'Algemene onrust op het winkelplein zonder vastgestelde bevindingen'] },
         { key: 'waar', label: 'Waar (locatie)', ok: 'Zonplein: laadstrook naast Bakkerij Koster en houten bankje', opts: ['Zonplein: laadstrook naast Bakkerij Koster en houten bankje', 'Ergens in het winkelgebied nabij de laadzone achter de winkels', 'Op een buurtplein in de wijk rondom de plaatselijke bakkerij'] },
         { key: 'wanneer', label: 'Wanneer (datum/tijd)', ok: 'Dinsdag 14:20 – 14:40 uur (middagdienst)', opts: ['Dinsdag 14:20 – 14:40 uur (middagdienst)', 'Halverwege dinsdagmiddag tijdens drukke winkeltijden', 'Eerder vandaag tijdens een reguliere surveillanceronde'] },
-        { key: 'waarom', label: 'Waardoor / waargenomen', ok: 'Linkerwiel kliko defect + bandensporen; geen ooggetuige omvallen', opts: ['Linkerwiel kliko defect + bandensporen; geen ooggetuige omvallen', 'Jongeren verveelden zich bij het bankje en schopten de kliko om', 'Winkelier Koster bevestigde stellig dat het groepje erachter zat'] },
+        { key: 'waarom', label: 'Waardoor / waargenomen', ok: 'Linkerwiel defect + dubbele bandensporen; getuige meldde witte bestelbus', opts: ['Linkerwiel defect + dubbele bandensporen; getuige meldde witte bestelbus', 'Jongeren verveelden zich bij het bankje en schopten de kliko omver', 'Winkelier Koster bevestigde stellig dat het groepje erachter zat'] },
         { key: 'welke', label: 'Welke actie uitgevoerd', ok: 'Melding wijkbeheer voor kliko; neutraal gesprek, speaker zachter', opts: ['Melding wijkbeheer voor kliko; neutraal gesprek, speaker zachter', 'Jongeren direct weggestuurd op basis van vermoedens van winkelier', 'Geen actie ondernomen omdat de rust vanzelf terugkeerde op plein'] },
         { key: 'vervolg', label: 'Vervolg / overdracht', ok: 'Avondploeg loopt extra ronde langs bankje; wijkbeheer herstelt kliko', opts: ['Avondploeg loopt extra ronde langs bankje; wijkbeheer herstelt kliko', 'Geen overdracht aan de avondploeg nodig nu muziek even zachter staat', 'Volgende ploeg moet direct bekeuren zodra jongeren op bankje zitten'] }
       ],
@@ -2132,29 +2381,32 @@ const Game4 = {
     },
     {
       name: 'Dienst B: Overdracht Zonplein (avondronde)',
-      brief: 'Je rondt de avondronde op het Zonplein af op je dienstrapportage-werkplek. In het concept staat nog de aanname uit scène 1 (avondronde). Markeer eerst alle onfeitelijke zinnen met de markeerstift, vervang ze feitelijk, vul het 7-W-klembord in en controleer live beide uitgaande berichten.',
+      brief: 'Werk het concept-dienstverslag van de avondronde bij op je tijdlijn-werkplek. Herstel de aanname uit scène 1, voeg het ontbrekende spoor- en getuigenfeit met bronvermelding in en controleer daarna de 7 W’s en beide uitgaande berichten.',
       scene1Facts: [
-        'Tijd & plek: donderdag 20:15 uur, westzijde Zonplein bij portiek en bankje.',
-        'Lantaarnpaal: lichtbron uit, armatuurkap zonder zichtbare breuk.',
-        'Fiets: zwarte stadsfiets lag op stoep naast hekje, geen zichtbare schade; stevige wind.',
-        'Melder: bewoner hoorde klap, zag niemand bij fiets of lantaarn.',
-        'Afhandeling: defecte lantaarn gemeld bij beheer; fiets met melder rechtgezet om struikelgevaar weg te nemen.'
+        '20:15 · Melder bij portiek hoorde klap maar zag door plantenbak niemand bij fiets of lantaarn.',
+        '20:18 · Eigen controle: lantaarnpaal westzijde uit (kap intact), zwarte stadsfiets zonder breukschade, losse takken bij krachtige wind.',
+        '20:20 · 2e getuige Dhr. Verhoeven verklaarde dat de lantaarn om 17:00 uur al flikkerde en de jongeren bleven zitten.',
+        '20:25 · Afhandeling: lichtstoring gemeld bij beheer; fiets met melder rechtgezet om struikelgevaar weg te nemen.'
       ],
       segments: [
-        { id: 's1', isIssue: false, text: 'Op donderdag om 20:15 uur aangesproken door bewoner bij portiek westzijde Zonplein.' },
+        { id: 's1', time: '20:15', isIssue: false, source: 'Bron: Melder bij portiek', fixedSource: 'Bron: Melder bij portiek', text: 'Op donderdag aangesproken door bewoner bij portiek westzijde Zonplein over een donkere stoep en omgevallen fiets.' },
         {
-          id: 's2', isIssue: true, tag: 'Aanname uit scène 1',
+          id: 's2', time: '20:18', isIssue: true, tag: 'Aanname uit scène 1',
+          source: 'Bron: Aanname (herstel nodig)', fixedSource: 'Bron: Eigen waarneming',
+          skipConsequence: 'Volgende dienst noteert onterecht vernieling door jeugd op het dossier en spreekt rustige jongeren ten onrechte als verdachte aan.',
           text: 'De jongeren op het bankje hebben de lantaarnpaal vernield en de fiets omgetrapt.',
           options: [
-            { id: 'o1', ok: true, text: 'Lantaarnpaal westzijde brandde niet (kap zonder zichtbare breuk) en stadsfiets lag zonder zichtbare schade bij stevige wind. Melder zag niemand bij fiets of lantaarn.' },
+            { id: 'o1', ok: true, text: 'Lantaarnpaal westzijde brandde niet (kap zonder zichtbare breuk) en stadsfiets lag zonder zichtbare schade bij krachtige wind. Melder zag niemand bij fiets of lantaarn.' },
             { id: 'o2', ok: false, text: 'Lantaarnpaal westzijde was uit en een stadsfiets lag op de stoep. De jongeren op het bankje hebben de fiets vermoedelijk omgetrapt, al kon de melder dat in het donker niet zien.' },
             { id: 'o3', ok: false, text: 'Aan de westzijde van het Zonplein was sprake van vernieling aan straatverlichting en een omgegooide fiets door de rondhangende jeugd; de melder hoorde kort daarvoor een klap.' }
           ],
           hint: 'Gebruik alleen wat jij en de melder feitelijk waarnamen (lantaarn uit zonder kapbreuk, geen schade aan fiets, geen ooggetuige).'
         },
-        { id: 's3', isIssue: false, text: 'Passanten moesten in het donker om de liggende fiets heen lopen.' },
+        { id: 's3', time: '20:22', isIssue: false, source: 'Bron: Eigen waarneming', fixedSource: 'Bron: Eigen waarneming', text: 'Passanten moesten in het donker om de liggende fiets heen lopen langs de westzijde.' },
         {
-          id: 's4', isIssue: true, tag: 'Subjectief etiket',
+          id: 's4', time: '20:24', isIssue: true, tag: 'Subjectief etiket',
+          source: 'Bron: Waardeoordeel (herstel)', fixedSource: 'Bron: Eigen waarneming',
+          skipConsequence: 'Waardeoordeel over de melder schaadt professionele verslaglegging en vertrouwen bij terugkoppeling.',
           text: 'De bewoner raakte overdreven in paniek en stelde zich aan.',
           options: [
             { id: 'o1', ok: true, text: 'De bewoner sprak met verhoogde stem en gaf aan zich onveilig te voelen door de donkere hoek.' },
@@ -2164,7 +2416,9 @@ const Game4 = {
           hint: 'Beschrijf waarneembaar gedrag en wat de melder uitsprak, zonder oordeel.'
         },
         {
-          id: 's5', isIssue: true, tag: 'Onvolledige afsluiting',
+          id: 's5', time: '20:28', isIssue: true, tag: 'Onvolledige afsluiting',
+          source: 'Bron: Onvolledig', fixedSource: 'Bron: Uitgevoerde actie',
+          skipConsequence: 'Gemeentelijk beheer ontvangt geen storingsmelding en de volgende avondploeg weet niet dat herstel gecontroleerd moet worden.',
           text: 'Verder maar even aankijken of het licht het morgen weer doet.',
           options: [
             { id: 'o1', ok: true, text: 'Storing straatverlichting aangemeld bij gemeentelijk beheer; fiets met melder rechtgezet. Volgende dienst controleert herstel van de verlichting.' },
@@ -2174,12 +2428,23 @@ const Game4 = {
           hint: 'Leg concreet vast wat gemeld is en wat de volgende ploeg controleert.'
         }
       ],
+      missingFact: {
+        time: '20:20',
+        slotLabel: 'Ontbrekend feit invoegen (2e getuige & technische/weersporen)',
+        skipConsequence: 'Beheer krijgt geen signaal dat de lamp al om 17:00 uur flikkerde (technisch defect i.p.v. vandalisme), waardoor de verkeerde montagedienst wordt ingepland.',
+        hint: 'Kies het bewijskaartje dat de uitspraak van Dhr. Verhoeven zuiver als verklaring benoemt naast de waargenomen windsporen.',
+        cards: [
+          { id: 'mf1', ok: true, source: 'Bron: Verklaring 2e getuige + eigen spoor', text: 'Buurtbewoner Dhr. Verhoeven verklaarde dat de lantaarn om 17:00 uur al flikkerde en de jongeren bleven zitten; eigen inspectie toonde afgewaaide takken bij krachtige wind.' },
+          { id: 'mf2', ok: false, source: 'Bron: Eigen waarneming (westzijde)', wrongTitle: 'Onjuiste bron — heroverweeg dit bewijskaartje', wrongText: 'Je was om 17:00 uur en vóór aankomst niet op het plein. Wat Dhr. Verhoeven zag mag je niet als eigen waarneming noteren.', text: 'Zelf vastgesteld dat de lantaarn om 17:00 uur door een technisch defect uitviel en de stadsfiets vijf minuten voor aankomst omwaaide.' },
+          { id: 'mf3', ok: false, source: 'Bron: Technische notitie (westzijde)', wrongTitle: 'Onbewezen aanname — heroverweeg dit bewijskaartje', wrongText: 'Verouderde bekabeling en uitval van andere lampen heb je niet vastgesteld. Kies een kaartje met concrete waarneming en verklaring.', text: 'Vermoedelijk is de bekabeling van alle lantaarnpalen aan de westzijde verouderd en gaan de overige lampen vannacht ook uitvallen.' }
+        ]
+      },
       w7: [
-        { key: 'wie', label: 'Wie (betrokkenen)', ok: 'Bewoner (melder), passanten, drie jongeren op bankje en handhaver', opts: ['Bewoner (melder), passanten, drie jongeren op bankje en handhaver', 'Verdachte hangjeugd bij het bankje en een overstuur geraakte bewoner', 'Onbekende daders rond het portiek tijdens de donkere avonduren'] },
+        { key: 'wie', label: 'Wie (betrokkenen)', ok: 'Bewoner (melder), Dhr. Verhoeven (getuige), drie jongeren en handhaver', opts: ['Bewoner (melder), Dhr. Verhoeven (getuige), drie jongeren en handhaver', 'Verdachte hangjeugd bij het bankje en een overstuur geraakte bewoner', 'Onbekende daders rond het portiek tijdens de donkere avonduren'] },
         { key: 'wat', label: 'Wat (geconstateerd)', ok: 'Uitgevallen lantaarn zonder kapbreuk en liggende fiets op stoep', opts: ['Uitgevallen lantaarn zonder kapbreuk en liggende fiets op stoep', 'Vernieling van straatmeubilair en omgetrapte fiets door jongeren', 'Een onrustige avond bij het portiek zonder aanwijsbare oorzaak'] },
         { key: 'waar', label: 'Waar (locatie)', ok: 'Zonplein, trottoir westzijde nabij portiek en hekje', opts: ['Zonplein, trottoir westzijde nabij portiek en hekje', 'Ergens bij de woningen aan de donkere kant van het plein', 'In de woonwijk rondom de ingang van de portiekflats'] },
         { key: 'wanneer', label: 'Wanneer (datum/tijd)', ok: 'Donderdag 20:15 – 20:30 uur (avonddienst)', opts: ['Donderdag 20:15 – 20:30 uur (avonddienst)', 'Vanavond kort na het invallen van de duisternis', 'Tijdens de late avondronde zonder exact tijdstip'] },
-        { key: 'waarom', label: 'Waardoor / waargenomen', ok: 'Lichtbron uit (kap heel), geen fietsschade, wind, geen ooggetuige', opts: ['Lichtbron uit (kap heel), geen fietsschade, wind, geen ooggetuige', 'Opzet door jongeren die vlakbij op het houten bankje zaten', 'Door de duisternis kon de melder de vermoedelijke daders niet zien'] },
+        { key: 'waarom', label: 'Waardoor / waargenomen', ok: 'Lichtbron uit (kap heel), wind/takken; getuige zag lamp om 17:00 flikkeren', opts: ['Lichtbron uit (kap heel), wind/takken; getuige zag lamp om 17:00 flikkeren', 'Opzet door jongeren die vlakbij op het houten bankje zaten', 'Door de duisternis kon de melder de vermoedelijke daders niet zien'] },
         { key: 'welke', label: 'Welke actie uitgevoerd', ok: 'Storing gemeld bij beheer; fiets met melder rechtgezet; gesprek', opts: ['Storing gemeld bij beheer; fiets met melder rechtgezet; gesprek', 'Jongeren aangesproken op mogelijke vernieling van de lantaarnpaal', 'Alleen doorgelopen omdat het struikelgevaar op de stoep meeviel'] },
         { key: 'vervolg', label: 'Vervolg / overdracht', ok: 'Volgende dienst controleert herstel straatverlichting westzijde', opts: ['Volgende dienst controleert herstel straatverlichting westzijde', 'Geen opvolging nodig nu de fiets weer recht naast het hekje staat', 'Extra controles en boetes tijdens de volgende avondronde op plein'] }
       ],
@@ -2192,18 +2457,19 @@ const Game4 = {
     },
     {
       name: 'Dienst C: Overdracht Zonplein (ochtendronde marktopbouw)',
-      brief: 'Je rondt de ochtendronde tijdens de marktopbouw op het Zonplein af. In het concept staat nog de aanname uit scène 1 (ochtendronde). Markeer eerst alle onfeitelijke zinnen, vervang ze met concrete waarnemingen, vul het 7-W-klembord in en controleer live beide uitgaande berichten.',
+      brief: 'Werk het concept-dienstverslag van de ochtendronde bij op je tijdlijn-werkplek. Herstel de aanname uit scène 1, voeg het ontbrekende spoor- en getuigenfeit met bronvermelding in en controleer daarna de 7 W’s en uitgaande overdrachten.',
       scene1Facts: [
-        'Tijd & plek: woensdag 07:35 uur, Zonplein bij losstrook en marktopbouw.',
-        'Container: blauwe marktafvalcontainer met geldige marktsticker op aangewezen losstrook.',
-        'Karton & wind: twee lege kartondozen door windvlagen naar stoeprand gewaaid.',
-        'Bezorger: raapte tijdens controle zelf een weggewaaide doos op en plaatste die terug.',
-        'Melder: bewoner verklaarde alleen vanuit woonkamerraam losse dozen te hebben gezien.'
+        '07:35 · Bewoner meldde losse dozen vanuit woonkamerraam zonder zicht op de marktsticker.',
+        '07:38 · Eigen controle: blauwe marktcontainer met geldige sticker vak 4; twee lege dozen weggewaaid door windvlagen.',
+        '07:40 · 2e getuige bloemenkoopman verklaarde dat de container bij vak 4 hoort en de klep door wind openwaaide.',
+        '07:45 · Afhandeling: bezorger raapte karton zelf op; advies afdekken gegeven en bewoner feitelijk teruggekoppeld.'
       ],
       segments: [
-        { id: 's1', isIssue: false, text: 'Op woensdag om 07:35 uur melding ontvangen van bewoner over los karton bij de marktopbouw op het Zonplein.' },
+        { id: 's1', time: '07:35', isIssue: false, source: 'Bron: Melder (bewoner)', fixedSource: 'Bron: Melder (bewoner)', text: 'Melding ontvangen van buurtbewoner over losse kartondozen tijdens de vroege marktopbouw op het Zonplein.' },
         {
-          id: 's2', isIssue: true, tag: 'Aanname uit scène 1',
+          id: 's2', time: '07:38', isIssue: true, tag: 'Aanname uit scène 1',
+          source: 'Bron: Aanname (herstel nodig)', fixedSource: 'Bron: Eigen waarneming',
+          skipConsequence: 'Marktbeheer opent ten onrechte een handhavingsdossier wegens illegale bedrijfsafvaldumping tegen een vergunde kraamhouder.',
           text: 'Het marktpersoneel dumpte illegaal bedrijfsafval op het Zonplein en liet de rotzooi opzettelijk liggen.',
           options: [
             { id: 'o1', ok: true, text: 'De blauwe marktcontainer stond met geldige sticker op de losstrook; door windvlagen waaiden twee lege dozen naar de stoep. De bezorger raapte deze zelf weer op.' },
@@ -2212,9 +2478,11 @@ const Game4 = {
           ],
           hint: 'Gebruik je eigen waarnemingen: geldige marktsticker, stevige windvlagen en bezorger die zelf opruimde.'
         },
-        { id: 's3', isIssue: false, text: 'Het trottoir langs de losstrook bleef vrij begaanbaar voor passerende voetgangers.' },
+        { id: 's3', time: '07:41', isIssue: false, source: 'Bron: Eigen waarneming', fixedSource: 'Bron: Eigen waarneming', text: 'Het trottoir langs de losstrook bleef vrij begaanbaar voor passerende voetgangers.' },
         {
-          id: 's4', isIssue: true, tag: 'Subjectief etiket',
+          id: 's4', time: '07:43', isIssue: true, tag: 'Subjectief etiket',
+          source: 'Bron: Waardeoordeel (herstel)', fixedSource: 'Bron: Eigen waarneming',
+          skipConsequence: 'Het persoonlijke etiket over de bewoner verstoort objectieve klachtregistratie en toekomstige buurtcommunicatie.',
           text: 'De bewoner zeurde overdreven vanuit het raam omdat hij gewoon een hekel aan de markt heeft.',
           options: [
             { id: 'o1', ok: true, text: 'De bewoner sprak mij vanuit het raam aan en verklaarde bezorgd te zijn over losse dozen op straat.' },
@@ -2224,7 +2492,9 @@ const Game4 = {
           hint: 'Noteer neutraal wat de bewoner meldde, zonder een reden of etiket in te vullen.'
         },
         {
-          id: 's5', isIssue: true, tag: 'Onvolledige afsluiting',
+          id: 's5', time: '07:48', isIssue: true, tag: 'Onvolledige afsluiting',
+          source: 'Bron: Onvolledig', fixedSource: 'Bron: Uitgevoerde actie',
+          skipConsequence: 'Middagploeg mist het aandachtspunt voor aanhoudende windvlagen en weet niet of de bewoner is teruggekoppeld.',
           text: 'Het waait toch hard dus we zien vanmiddag wel wat er nog ligt.',
           options: [
             { id: 'o1', ok: true, text: 'Kraamhouder geadviseerd karton plat en afgedekt te plaatsen; bewoner feitelijk teruggekoppeld. Aandachtspunt middagploeg: losstrook bij wind kort meenemen.' },
@@ -2234,12 +2504,23 @@ const Game4 = {
           hint: 'Vermeld concreet je advies aan de kraamhouder, je terugkoppeling aan de bewoner en het feitelijke aandachtspunt.'
         }
       ],
+      missingFact: {
+        time: '07:40',
+        slotLabel: 'Ontbrekend feit invoegen (2e getuige & vergunningscheck)',
+        skipConsequence: 'Zonder het feit over de opengewaaide klep en geldige sticker vak 4 blijft voor marktbeheer onduidelijk waarom het karton op straat belandde.',
+        hint: 'Kies het bewijskaartje dat de uitspraak van de bloemenkoopman zuiver als verklaring benoemt naast de gecontroleerde marktsticker.',
+        cards: [
+          { id: 'mf1', ok: true, source: 'Bron: Verklaring 2e getuige + eigen controle', text: 'Bloemenkoopman verklaarde dat de container bij vak 4 hoort en de klep door een windvlaag openwaaide; eigen controle bevestigde een geldige marktsticker.' },
+          { id: 'mf2', ok: false, source: 'Bron: Eigen waarneming (losstrook)', wrongTitle: 'Onjuiste bron — heroverweeg dit bewijskaartje', wrongText: 'Tien minuten voor aankomst was je niet op het plein. Het openwaaien van de klep is een verklaring van de bloemenkoopman, geen eigen waarneming.', text: 'Zelf gezien hoe de klep van de container tien minuten voor aankomst openwaaide terwijl de bloemenkoopman zijn kraam opbouwde.' },
+          { id: 'mf3', ok: false, source: 'Bron: Melding marktopbouw (losstrook)', wrongTitle: 'Onbewezen aanname — heroverweeg dit bewijskaartje', wrongText: 'Dat meerdere kramen elke week hun klep vergeten is een veralgemening zonder bewijs. Kies het kaartje met concrete controle en bron.', text: 'Vermoedelijk vergeten meerdere kramen elke woensdagochtend hun containerklep dicht te doen zodra de markt begint.' }
+        ]
+      },
       w7: [
-        { key: 'wie', label: 'Wie (betrokkenen)', ok: 'Buurtbewoner (melder), bezorger/kraamhouder en handhaver', opts: ['Buurtbewoner (melder), bezorger/kraamhouder en handhaver', 'Onwillig marktpersoneel en een klagende omwonende bij plein', 'Onbekende afvaldumpers tijdens de vroege marktopbouw'] },
+        { key: 'wie', label: 'Wie (betrokkenen)', ok: 'Buurtbewoner (melder), bloemenkoopman (getuige), bezorger en handhaver', opts: ['Buurtbewoner (melder), bloemenkoopman (getuige), bezorger en handhaver', 'Onwillig marktpersoneel en een klagende omwonende bij het plein', 'Onbekende afvaldumpers tijdens de vroege marktopbouw op plein'] },
         { key: 'wat', label: 'Wat (geconstateerd)', ok: 'Twee weggewaaide kartondozen bij geldige blauwe marktcontainer', opts: ['Twee weggewaaide kartondozen bij geldige blauwe marktcontainer', 'Illegale dumping van bedrijfsafval naast de vroege marktkramen', 'Algemene onrust tijdens de marktopbouw zonder waarneembaar afval'] },
         { key: 'waar', label: 'Waar (locatie)', ok: 'Zonplein: losstrook marktopbouw nabij woningen', opts: ['Zonplein: losstrook marktopbouw nabij woningen', 'Ergens langs de markt op het winkelplein in de wijk', 'Rondom de afvalpunten aan de rand van het buurtplein'] },
         { key: 'wanneer', label: 'Wanneer (datum/tijd)', ok: 'Woensdag 07:35 – 07:50 uur (ochtenddienst)', opts: ['Woensdag 07:35 – 07:50 uur (ochtenddienst)', 'Vroeg op woensdagochtend tijdens het opbouwen', 'Eerder vanmorgen voor aanvang van de marktdrukte'] },
-        { key: 'waarom', label: 'Waardoor / waargenomen', ok: 'Stevige windvlagen langs open plein; container had geldige sticker', opts: ['Stevige windvlagen langs open plein; container had geldige sticker', 'Slordigheid en onwil van bezorgers tijdens de vroege opbouw', 'De bewoner bevestigde dat dozen bewust op straat zijn gezet'] },
+        { key: 'waarom', label: 'Waardoor / waargenomen', ok: 'Stevige windvlagen + opengewaaide klep (getuige); geldige marktsticker', opts: ['Stevige windvlagen + opengewaaide klep (getuige); geldige marktsticker', 'Slordigheid en onwil van bezorgers tijdens de vroege opbouw', 'De bewoner bevestigde dat dozen bewust op straat zijn gezet'] },
         { key: 'welke', label: 'Welke actie uitgevoerd', ok: 'Advies afdekken karton aan kraamhouder; feitelijke terugkoppeling melder', opts: ['Advies afdekken karton aan kraamhouder; feitelijke terugkoppeling melder', 'Formele melding illegale afvaldumping opgemaakt tegen kraamhouder', 'Alleen doorgelopen omdat de bezorger zelf al een doos oppakte'] },
         { key: 'vervolg', label: 'Vervolg / overdracht', ok: 'Middagploeg controleert losstrook extra bij aanhoudende windvlagen', opts: ['Middagploeg controleert losstrook extra bij aanhoudende windvlagen', 'Geen opvolging of aandachtspunt nodig voor de rest van de marktdag', 'Middagploeg moet de blauwe marktcontainer direct laten verwijderen'] }
       ],
@@ -2267,11 +2548,12 @@ const Game4 = {
     const v = this.variants[this.variantIdx];
     this.state = {
       step: 1,
-      markPhase: 'mark',
-      markedIds: [],
-      activeSegId: null,
+      activePanel: null, // segId OR 'missing'
       fixedSegs: {},
+      missingFactInserted: null,
       segOptions: Object.fromEntries(v.segments.filter(sg => sg.isIssue).map(sg => [sg.id, AppCore.shuffle(sg.options)])),
+      missingCards: AppCore.shuffle(v.missingFact.cards),
+      handoverFailures: [],
       w7Shuffled: v.w7.map(row => ({ ...row, opts: AppCore.shuffle(row.opts) })),
       activeW7Key: v.w7[0].key,
       w7Values: {},
@@ -2294,18 +2576,19 @@ const Game4 = {
   qualityPct() {
     const v = this.variants[this.variantIdx];
     const s = this.state;
-    const fixed = Object.keys(s.fixedSegs).length;
-    const totalIss = v.segments.filter(sg => sg.isIssue).length;
+    const fixed = Object.keys(s.fixedSegs).length + (s.missingFactInserted ? 1 : 0);
+    const totalStep1 = v.segments.filter(sg => sg.isIssue).length + 1;
     const w7Done = s.step >= 3 ? v.w7.length : (s.w7Checked ? v.w7.filter(row => s.w7Values[row.key] === row.ok).length : 0);
     const privScore = s.step === 4 ? 20 : 0;
-    return Math.round((fixed / totalIss) * 40 + (w7Done / v.w7.length) * 40 + privScore);
+    return Math.round((fixed / totalStep1) * 40 + (w7Done / v.w7.length) * 40 + privScore);
   },
 
   render() {
     const v = this.variants[this.variantIdx];
     const s = this.state;
     const issueSegs = v.segments.filter(sg => sg.isIssue);
-    const fixedCount = Object.keys(s.fixedSegs).length;
+    const fixedCount = Object.keys(s.fixedSegs).length + (s.missingFactInserted ? 1 : 0);
+    const totalActions = issueSegs.length + 1;
     const qPct = this.qualityPct();
 
     this.onHeaderUpdate({
@@ -2313,18 +2596,56 @@ const Game4 = {
       wp: this.wp,
       richttijd: this.richttijd,
       variant: v.name,
-      progress: s.step === 4 ? 'Voltooid' : (s.step === 1 ? (s.markPhase === 'mark' ? 'Stap 1A/3' : 'Stap 1B/3') : `Stap ${s.step}/3`),
+      progress: s.step === 4 ? 'Voltooid' : `Stap ${s.step}/3`,
       errors: s.errors
     });
 
     const bridgeNote = (this.bridgeInfo && this.bridgeInfo.variantIdx === this.variantIdx)
-      ? `<div class="feedback feedback-info" style="margin-top:0;margin-bottom:12px"><div class="feedback-title">ℹ Doorwerking uit scène 1 (Oefening 1)</div><div>Je observatieronde van <strong>${AppCore.esc(v.name)}</strong> is gekoppeld. ${this.bridgeInfo.misclassifiedInScene1 ? 'In scène 1 was de aanname even lastig — markeer en vervang die nu volledig met je eigen waarnemingen.' : 'De aanname uit scène 1 staat nog in het conceptrapport; spoor hem op en vervang hem met concrete waarnemingen.'}</div></div>`
+      ? `<div class="feedback feedback-info" style="margin-top:0;margin-bottom:12px"><div class="feedback-title">ℹ Doorwerking uit scène 1 (Oefening 1)</div><div>Je pleinobservatie van <strong>${AppCore.esc(v.name)}</strong> is gekoppeld. ${this.bridgeInfo.misclassifiedInScene1 ? 'In scène 1 was de aanname even lastig — herstel die nu op de tijdlijn én voeg het ontbrekende spoor-/getuigenfeit in.' : 'De aanname uit scène 1 staat nog op de tijdlijn en het spoor-/getuigenfeit ontbreekt nog — werk het dienstverslag bij.'}</div></div>`
       : '';
 
     let bodyHtml = '';
     if (s.step === 1) {
-      const activeSeg = v.segments.find(sg => sg.id === s.activeSegId);
-      const isMark = s.markPhase === 'mark';
+      const activeSeg = v.segments.find(sg => sg.id === s.activePanel);
+      const renderTimelineRow = (sg) => {
+        const isFixed = Boolean(s.fixedSegs[sg.id]);
+        const txt = isFixed ? s.fixedSegs[sg.id] : sg.text;
+        const srcText = isFixed ? sg.fixedSource : sg.source;
+        const srcCls = isFixed || !sg.isIssue ? (srcText.includes('Melder') ? 'src-verklaring' : 'src-eigen') : 'src-aanname';
+        const btnCls = `seg-btn ${s.activePanel === sg.id ? 'seg-active' : ''} ${isFixed ? 'seg-fixed' : (sg.isIssue ? 'seg-marked' : '')}`;
+        return `
+          <div class="tl-row">
+            <div class="tl-time">${AppCore.esc(sg.time)}</div>
+            <div>
+              <div class="tl-meta">
+                <span class="source-tag ${srcCls}">${AppCore.esc(srcText)}</span>
+                ${sg.isIssue && !isFixed ? `<span style="font-size:0.75rem;color:#7D4400;font-weight:700">Klik om te verbeteren</span>` : (isFixed ? `<span style="font-size:0.75rem;color:var(--ok-text);font-weight:700">✓ Hersteld</span>` : '')}
+              </div>
+              <button type="button" class="${btnCls}" style="display:block;width:100%" data-seg="${sg.id}">${isFixed ? '✓ ' : ''}${AppCore.esc(txt)}</button>
+            </div>
+          </div>`;
+      };
+
+      const missingSlotRow = `
+        <div class="tl-row">
+          <div class="tl-time">${AppCore.esc(v.missingFact.time)}</div>
+          <div>
+            <div class="tl-meta">
+              <span class="source-tag ${s.missingFactInserted ? 'src-verklaring' : 'src-spoor'}">${s.missingFactInserted ? AppCore.esc(s.missingFactInserted.source) : 'Ontbrekend bewijsstuk'}</span>
+              ${s.missingFactInserted ? `<span style="font-size:0.75rem;color:var(--ok-text);font-weight:700">✓ Ingevoegd</span>` : `<span style="font-size:0.75rem;color:#7D4400;font-weight:700">Verplicht feit</span>`}
+            </div>
+            ${s.missingFactInserted
+              ? `<div class="tl-filled-fact">✓ ${AppCore.esc(s.missingFactInserted.text)}</div>`
+              : `<button type="button" class="tl-missing-slot ${s.activePanel === 'missing' ? 'active' : ''}" id="g4-missing-slot">+ ${AppCore.esc(v.missingFact.slotLabel)}</button>`}
+          </div>
+        </div>`;
+
+      const failSimHtml = s.handoverFailures.length ? `
+        <div class="handover-fail-box" id="g4-handover-fail" role="alert">
+          <h4>⛔ MISLUKTE OVERDRACHT — Dit gaat er mis bij avondploeg &amp; wijkbeheer als je dit overslaat:</h4>
+          <ul>${s.handoverFailures.map(f => `<li>${AppCore.esc(f)}</li>`).join('')}</ul>
+        </div>` : '';
+
       bodyHtml = `
         ${bridgeNote}
         <div class="workspace-grid balanced">
@@ -2332,51 +2653,53 @@ const Game4 = {
             <div class="clipboard-clip"></div>
             <div class="clipboard-sheet">
               <div class="clipboard-head">
-                <h3>Concept-overdrachtsmutatie</h3>
-                <span class="badge badge-dark">${isMark ? `Gemarkeerd: ${s.markedIds.length}` : `${fixedCount} van ${issueSegs.length} hersteld`}</span>
+                <h3>Bedienbaar dienstverslag (tijdlijn)</h3>
+                <span class="badge badge-dark">${fixedCount} van ${totalActions} verwerkt</span>
               </div>
-              <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0">
-                ${isMark
-                  ? '<strong>Stap 1A — Markeerstift:</strong> Klik alle zinnen aan die volgens jou <em>niet</em> feitelijk zijn (aannames, etiketten of vage afsluiting) en klik daarna op <strong>Controleer markering</strong>.'
-                  : '<strong>Stap 1B — Feitelijk herschrijven:</strong> Klik elke gemarkeerde zin aan en kies rechts de concrete, feitelijke vervanging.'}
-              </p>
-              <div class="report-doc">
-                ${v.segments.map(sg => {
-                  const isFixed = Boolean(s.fixedSegs[sg.id]);
-                  const isMarked = s.markedIds.includes(sg.id);
-                  const txt = isFixed ? s.fixedSegs[sg.id] : sg.text;
-                  let cls = 'seg-btn';
-                  if (isFixed) cls += ' seg-fixed';
-                  else if (isMark && isMarked) cls += ' seg-marked';
-                  else if (!isMark && s.activeSegId === sg.id) cls += ' seg-active';
-                  else if (!isMark && isMarked) cls += ' seg-marked';
-                  return `<button type="button" class="${cls}" data-seg="${sg.id}" aria-pressed="${isMarked}">${isFixed ? '✓ ' : (isMarked ? '🖍 ' : '')}${AppCore.esc(txt)}</button> `;
-                }).join('')}
+              <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0">Klik op een gemarkeerde regel om een onterechte aanname/etiket te verbeteren, én klik op het open vak <strong>${AppCore.esc(v.missingFact.time)}</strong> om het ontbrekende feit met bronvermelding in te voegen.</p>
+              <div class="timeline-report">
+                ${renderTimelineRow(v.segments[0])}
+                ${renderTimelineRow(v.segments[1])}
+                ${missingSlotRow}
+                ${renderTimelineRow(v.segments[2])}
+                ${renderTimelineRow(v.segments[3])}
+                ${renderTimelineRow(v.segments[4])}
               </div>
               <div style="margin-top:12px">
-                ${isMark
-                  ? `<button type="button" class="btn btn-primary" style="width:100%" id="g4-verify-marks" ${s.markedIds.length === 0 ? 'disabled' : ''}>Controleer markering →</button>`
-                  : `<button type="button" class="btn btn-primary" style="width:100%" id="g4-check-step1">Controleer mutatie &amp; ga naar 7-W-klembord →</button>`}
+                <button type="button" class="btn btn-primary" style="width:100%" id="g4-check-step1">Verzend dienstverslag naar overdracht (controle) →</button>
               </div>
+              ${failSimHtml}
             </div>
           </div>
           <div>
             <div class="clipboard-frame" style="margin-bottom:12px">
               <div class="clipboard-sheet">
-                <div class="clipboard-head"><h4>Bronnenlogboek uit scène 1</h4></div>
-                <ul style="font-size:0.85rem;padding-left:18px;margin:0">
+                <div class="clipboard-head"><h4>Bewijs- &amp; bronnenlogboek uit scène 1</h4></div>
+                <ul style="font-size:0.84rem;padding-left:18px;margin:0">
                   ${v.scene1Facts.map(f => `<li style="margin-bottom:4px">${AppCore.esc(f)}</li>`).join('')}
                 </ul>
               </div>
             </div>
-            ${!isMark && activeSeg && activeSeg.isIssue && !s.fixedSegs[activeSeg.id] ? `
+            ${s.activePanel === 'missing' && !s.missingFactInserted ? `
               <div class="card" style="padding:12px 14px;background:var(--surface-alt);margin-bottom:0">
-                <div style="font-weight:700;font-size:0.9rem;margin-bottom:8px">🖍 Vervang dit fragment (${AppCore.esc(activeSeg.tag)}):</div>
+                <div style="font-weight:700;font-size:0.9rem;margin-bottom:8px">🗂 Kies bewijskaartje met juiste bronvermelding voor ${AppCore.esc(v.missingFact.time)}:</div>
+                <div class="choice-list">
+                  ${s.missingCards.map(mc => `
+                    <button type="button" class="choice-btn" data-insert-mf="${mc.id}">
+                      <div style="margin-bottom:4px"><span class="source-tag src-spoor">${AppCore.esc(mc.source)}</span></div>
+                      <div>${AppCore.esc(mc.text)}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : (activeSeg && activeSeg.isIssue && !s.fixedSegs[activeSeg.id] ? `
+              <div class="card" style="padding:12px 14px;background:var(--surface-alt);margin-bottom:0">
+                <div style="font-weight:700;font-size:0.9rem;margin-bottom:8px">🖍 Verbeter tijdstip ${AppCore.esc(activeSeg.time)} (${AppCore.esc(activeSeg.tag)}):</div>
                 <div class="choice-list">
                   ${s.segOptions[activeSeg.id].map(o => `<button type="button" class="choice-btn" data-fix-seg="${activeSeg.id}" data-fix-opt="${o.id}">${AppCore.esc(o.text)}</button>`).join('')}
                 </div>
               </div>
-            ` : ''}
+            ` : `<div class="card" style="padding:12px 14px;background:var(--surface-alt);margin-bottom:0;font-size:0.86rem;color:var(--text-muted)">Klik links op een geel gemarkeerde tijdlijnregel of op het open vak <strong>${AppCore.esc(v.missingFact.time)}</strong> om het verslag te bewerken.</div>`)}
           </div>
         </div>`;
     } else if (s.step === 2) {
@@ -2472,8 +2795,8 @@ const Game4 = {
       bodyHtml = `
         <div class="feedback feedback-ok" style="margin-top:0">
           <div class="feedback-title">✓ Oefening 4 voltooid — ${AppCore.esc(v.name)}</div>
-          <p style="margin:6px 0">Je hebt alle onfeitelijke zinnen zelf opgespoord, de aanname uit scène 1 met concrete waarnemingen gecorrigeerd, de 7 W’s feitelijk vastgelegd en beide uitgaande overdrachten discreet ingericht (${s.errors} fout${s.errors === 1 ? '' : 'en'}).</p>
-          <button type="button" class="btn btn-primary" id="g4-again" style="margin-top:8px">Opnieuw (nieuwe variant)</button>
+          <p style="margin:6px 0">Je hebt de aanname uit scène 1 verbeterd, het ontbrekende spoor- en getuigenfeit met juiste bronvermelding ingevoegd, alle 7 W’s feitelijk vastgelegd en beide uitgaande overdrachten discreet ingericht (${s.errors} fout${s.errors === 1 ? '' : 'en'}).</p>
+          <button type="button" class="btn btn-primary" id="g4-again" style="margin-top:8px">Opnieuw (volgende dienst)</button>
         </div>`;
     }
 
@@ -2487,7 +2810,7 @@ const Game4 = {
 
     this.mountEl.innerHTML = `
       <div class="safety-banner">
-        <div><strong>Zorgvuldigheid &amp; privacy:</strong> Rapporteer uitsluitend verifieerbare feiten, herstel aannames uit eerdere meldingen en deel persoonsgegevens alleen waar noodzakelijk.</div>
+        <div><strong>Zorgvuldigheid &amp; bronvermelding:</strong> Verbeter onterechte aannames, voeg ontbrekende feiten met juiste bron toe en deel persoonsgegevens alleen waar noodzakelijk.</div>
       </div>
       <div class="card">
         <div class="task-header">
@@ -2506,10 +2829,10 @@ const Game4 = {
         <div class="help-panel" ${s.helpOpen ? '' : 'hidden'}>
           <div class="help-grid">
             <div>
-              <h3>De 7 W’s (KD p. 10)</h3>
+              <h3>Dienstverslag &amp; 7 W’s (KD p. 10)</h3>
               <ul>
-                <li><strong>Wie, Wat, Waar, Wanneer, Waardoor/Waargenomen, Welke actie, Vervolg.</strong></li>
-                <li>Schrijf concreet gedrag op (<em>“verhefte stem”</em>), geen etiket (<em>“agressief”</em>).</li>
+                <li><strong>Bronvermelding:</strong> noteer altijd of iets eigen waarneming of een getuigenverklaring is.</li>
+                <li><strong>7 W’s:</strong> Wie, Wat, Waar, Wanneer, Waardoor/Waargenomen, Welke actie, Vervolg.</li>
               </ul>
             </div>
             <div>
@@ -2526,12 +2849,12 @@ const Game4 = {
         </div>
         <div class="tool-tray">
           <span class="tool-label">Actief beroepsproduct:</span>
-          <span class="tool-btn ${s.step === 1 ? 'active' : ''}">🖍 Markeerstift op concept</span>
+          <span class="tool-btn ${s.step === 1 ? 'active' : ''}">🗂 Tijdlijn-dienstverslag &amp; bewijskaartjes</span>
           <span class="tool-btn ${s.step === 2 ? 'active' : ''}">📋 7-W-stempelkaart</span>
           <span class="tool-btn ${s.step === 3 ? 'active' : ''}">🔒 Privacyfilter &amp; uitgaande preview</span>
         </div>
         <div class="step-bar">
-          <div class="step-chip ${s.step > 1 ? 'done' : 'active'}">${s.step > 1 ? '✓' : '1'}. Markeren &amp; corrigeren</div>
+          <div class="step-chip ${s.step > 1 ? 'done' : 'active'}">${s.step > 1 ? '✓' : '1'}. Tijdlijn, bronnen &amp; feiten</div>
           <div class="step-chip ${s.step > 2 ? 'done' : (s.step === 2 ? 'active' : '')}">${s.step > 2 ? '✓' : '2'}. 7-W-klembord invullen</div>
           <div class="step-chip ${s.step > 3 ? 'done' : (s.step === 3 ? 'active' : '')}">${s.step > 3 ? '✓' : '3'}. Privacy &amp; overdracht</div>
         </div>
@@ -2548,7 +2871,6 @@ const Game4 = {
 
     const helpBtn = this.mountEl.querySelector('#g4-help-toggle');
     if (helpBtn) helpBtn.addEventListener('click', () => { s.helpOpen = !s.helpOpen; this.render(); });
-
     const hintBtn = this.mountEl.querySelector('#g4-show-hint');
     if (hintBtn) hintBtn.addEventListener('click', () => { s.showHint = true; this.render(); });
 
@@ -2556,54 +2878,49 @@ const Game4 = {
       this.mountEl.querySelectorAll('[data-seg]').forEach(btn => {
         btn.addEventListener('click', () => {
           const seg = v.segments.find(x => x.id === btn.getAttribute('data-seg'));
+          s.activePanel = seg.id;
           s.showHint = false;
-          if (s.markPhase === 'mark') {
-            if (s.markedIds.includes(seg.id)) {
-              s.markedIds = s.markedIds.filter(id => id !== seg.id);
-            } else {
-              s.markedIds.push(seg.id);
-            }
-            s.feedback = null;
+          if (!seg.isIssue) {
+            s.feedback = { type: 'info', title: 'Deze tijdlijnregel is al feitelijk', text: 'Deze regel bevat controleerbare feiten met juiste bronvermelding. Klik op een gemarkeerde regel of het open bewijsvak.' };
+          } else if (s.fixedSegs[seg.id]) {
+            s.feedback = { type: 'ok', title: 'Al feitelijk verbeterd', text: 'Deze regel is al hersteld met concrete waarnemingen.' };
           } else {
-            s.activeSegId = seg.id;
-            if (!seg.isIssue) {
-              s.feedback = { type: 'info', title: 'Dit fragment is al feitelijk', text: 'Kies één van de geel gemarkeerde zinnen om feitelijk te herschrijven.' };
-            } else if (s.fixedSegs[seg.id]) {
-              s.feedback = { type: 'ok', title: 'Al gecorrigeerd', text: 'Dit onderdeel is al vervangen door een feitelijke formulering.' };
-            } else {
-              s.feedback = null;
-            }
+            s.feedback = null;
           }
           this.render();
         });
       });
 
-      const verifyMarks = this.mountEl.querySelector('#g4-verify-marks');
-      if (verifyMarks) verifyMarks.addEventListener('click', () => {
-        const issueIds = v.segments.filter(sg => sg.isIssue).map(sg => sg.id);
-        const missed = issueIds.filter(id => !s.markedIds.includes(id));
-        const falsePos = s.markedIds.filter(id => !issueIds.includes(id));
-        if (missed.length === 0 && falsePos.length === 0) {
-          AppCore.beep('ok');
-          s.markPhase = 'fix';
-          s.activeSegId = issueIds[0];
-          s.feedback = { type: 'ok', title: 'Alle 3 onfeitelijke zinnen correct gemarkeerd', text: 'Vervang nu elk gemarkeerd fragment rechts door een feitelijke beschrijving op basis van je bronnenlogboek.' };
-          s.showHint = false;
-        } else {
-          s.errors += 1;
-          AppCore.beep('err');
-          const parts = [];
-          if (falsePos.length) parts.push(`${falsePos.length} feitelijke zin${falsePos.length === 1 ? '' : 'nen'} ten onrechte gemarkeerd`);
-          if (missed.length) parts.push(`${missed.length} onfeitelijke zin${missed.length === 1 ? '' : 'nen'} nog gemist`);
-          s.feedback = {
-            type: 'warn',
-            title: 'Markering nog niet zuiver — pas aan',
-            text: `Controle-uitslag: ${parts.join(' en ')}. Klik opnieuw op zinnen om je markering bij te stellen.`,
-            hint: 'Zoek naar 3 soorten fouten in het concept: (1) de aanname uit scène 1, (2) een subjectief etiket over gedrag, en (3) een vage afsluiting.'
-          };
-          s.showHint = false;
-        }
+      const missBtn = this.mountEl.querySelector('#g4-missing-slot');
+      if (missBtn) missBtn.addEventListener('click', () => {
+        s.activePanel = 'missing';
+        s.feedback = null;
+        s.showHint = false;
         this.render();
+      });
+
+      this.mountEl.querySelectorAll('[data-insert-mf]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = v.missingFact.cards.find(c => c.id === btn.getAttribute('data-insert-mf'));
+          if (card.ok) {
+            s.missingFactInserted = card;
+            s.activePanel = null;
+            s.handoverFailures = [];
+            AppCore.beep('ok');
+            s.feedback = { type: 'ok', title: 'Ontbrekend feit met juiste bronvermelding ingevoegd', text: 'Het spoor- en getuigenbewijs staat nu helder op de tijdlijn met correcte bron.' };
+          } else {
+            s.errors += 1;
+            AppCore.beep('err');
+            s.feedback = {
+              type: 'warn',
+              title: card.wrongTitle || 'Onjuiste bronvermelding of aanname — heroverweeg',
+              text: card.wrongText || 'Gevolg: een getuigenis als eigen waarneming opnemen of een aanname toevoegen maakt het dienstverslag onbetrouwbaar.',
+              hint: v.missingFact.hint
+            };
+            s.showHint = false;
+          }
+          this.render();
+        });
       });
 
       this.mountEl.querySelectorAll('[data-fix-seg]').forEach(btn => {
@@ -2614,14 +2931,15 @@ const Game4 = {
           const opt = seg.options.find(o => o.id === optId);
           if (opt.ok) {
             s.fixedSegs[segId] = opt.text;
+            s.handoverFailures = [];
             const nextUnfixed = v.segments.find(sg => sg.isIssue && !s.fixedSegs[sg.id]);
-            s.activeSegId = nextUnfixed ? nextUnfixed.id : null;
+            s.activePanel = nextUnfixed ? nextUnfixed.id : (!s.missingFactInserted ? 'missing' : null);
             AppCore.beep('ok');
-            s.feedback = { type: 'ok', title: 'Feitelijk gecorrigeerd', text: 'De aanname of subjectieve term is vervangen door concrete waarnemingen.' };
+            s.feedback = { type: 'ok', title: 'Tijdlijnregel feitelijk verbeterd', text: 'De aanname of subjectieve term is vervangen door concrete waarnemingen met bron.' };
           } else {
             s.errors += 1;
             AppCore.beep('err');
-            s.feedback = { type: 'warn', title: 'Nog niet feitelijk genoeg — herstel', text: 'Gevolg: er blijft nog een vermoeden, etiket of waardeoordeel in het dossier staan.', hint: seg.hint };
+            s.feedback = { type: 'warn', title: 'Nog niet feitelijk genoeg — herstel', text: 'Gevolg: er blijft nog een vermoeden, etiket of waardeoordeel in het dienstverslag staan.', hint: seg.hint };
             s.showHint = false;
           }
           this.render();
@@ -2630,17 +2948,28 @@ const Game4 = {
 
       const check1 = this.mountEl.querySelector('#g4-check-step1');
       if (check1) check1.addEventListener('click', () => {
-        const remaining = v.segments.filter(sg => sg.isIssue && !s.fixedSegs[sg.id]);
-        if (remaining.length === 0) {
+        const remainingSegs = v.segments.filter(sg => sg.isIssue && !s.fixedSegs[sg.id]);
+        const failures = remainingSegs.map(sg => `${sg.time} (${sg.tag}): ${sg.skipConsequence}`);
+        if (!s.missingFactInserted) {
+          failures.push(`${v.missingFact.time} (Ontbrekend feit): ${v.missingFact.skipConsequence}`);
+        }
+        if (failures.length === 0) {
           AppCore.beep('ok');
+          s.handoverFailures = [];
           s.step = 2;
           s.feedback = null;
           s.showHint = false;
         } else {
           s.errors += 1;
-          AppCore.beep('err');
-          s.activeSegId = remaining[0].id;
-          s.feedback = { type: 'warn', title: `Nog ${remaining.length} gemarkeerd(e) fragment(en) niet herschreven`, text: 'Gevolg: als je dit zo overdraagt, blijft een aanname of vage zin in het dossier staan.', hint: 'Vervang alle 3 geel gemarkeerde zinnen voordat je doorgaat naar het 7-W-klembord.' };
+          s.handoverFailures = failures;
+          s.activePanel = remainingSegs.length ? remainingSegs[0].id : 'missing';
+          AppCore.beep('danger');
+          s.feedback = {
+            type: 'warn',
+            title: `Overdracht geblokkeerd — ${failures.length} essentieel onderdeel/onderdelen overgeslagen`,
+            text: 'Bekijk hierboven wat er concreet misgaat bij de avondploeg en wijkbeheer als je dit dienstverslag zo overdraagt, en herstel de openstaande punten.',
+            hint: 'Verbeter alle 3 gemarkeerde regels én voeg het ontbrekende spoor-/getuigenfeit met juiste bronvermelding in.'
+          };
           s.showHint = false;
         }
         this.render();
@@ -2649,10 +2978,7 @@ const Game4 = {
 
     if (s.step === 2) {
       this.mountEl.querySelectorAll('[data-w7-slot]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          s.activeW7Key = btn.getAttribute('data-w7-slot');
-          this.render();
-        });
+        btn.addEventListener('click', () => { s.activeW7Key = btn.getAttribute('data-w7-slot'); this.render(); });
       });
       this.mountEl.querySelectorAll('[data-w7-pick]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2683,7 +3009,7 @@ const Game4 = {
           s.w7WrongKeys = wrong.map(w => w.key);
           s.activeW7Key = wrong[0].key;
           AppCore.beep('err');
-          s.feedback = { type: 'warn', title: `${wrong.length} onderdeel/onderdelen van de 7 W’s nog onvolledig of onfeitelijk`, text: `Herstel: ${wrong.map(w => w.label).join(', ')}.`, hint: 'Kies steeds de optie met concrete tijden, locaties en eigen waarnemingen zonder oordeel.' };
+          s.feedback = { type: 'warn', title: `${wrong.length} onderdeel/onderdelen van de 7 W’s nog onvolledig of onfeitelijk`, text: `Herstel: ${wrong.map(w => w.label).join(', ')}.`, hint: 'Kies steeds de optie met concrete tijden, locaties, juiste bronnen en eigen waarnemingen zonder oordeel.' };
           s.showHint = false;
         }
         this.render();
